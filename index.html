@@ -1,275 +1,71 @@
+Welcome to Royal Glow Jewellery • Ruiru Town, Kenya
+Call: 0104125655 | WhatsApp: 0758975309
+ROYAL GLOW ✨
+Search products...
+Search
+Enquire
+Shop
+Kids Store
+Services
+Delivery
+Contact
+My Account
+✨ ROYAL GLOW • NEW STYLES • JEWELLERY • PERFUMES • FASHION • KIDS COLLECTIONS • LIMITED-TIME OFFERS • RUIRU DELIVERY KSh 50 • JUJA & OTHER AREAS KSh 100 ✨
+✨ JEWELLERY THAT SHINES!
+Discover beautiful jewellery, perfumes, fashion and family products at Royal Glow. Message us on WhatsApp for current offers.
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Royal Glow Jewellery | Kenya</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
-header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #ddd}
-.top{background:#222;color:white;padding:8px 5%;font-size:12px}
-.nav{padding:14px 5%;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:bold;color:#f68b1e}
-.search{display:flex;flex:1;min-width:180px}
-.search input{width:100%;padding:12px;border:1px solid #ccc;border-radius:5px 0 0 5px}
-button{cursor:pointer}
-.search button,.orange{background:#f68b1e;color:white;border:0;padding:12px 17px;border-radius:4px}
-.nav a{color:#222;text-decoration:none;font-size:14px}
-.hero{margin:18px 5%;padding:35px 25px;background:linear-gradient(110deg,#222,#75430d);color:white;border-radius:8px}
-.hero h1{font-size:30px;margin:0 0 10px}
-.hero strong{color:#ffc06e}
-.categories{display:flex;gap:9px;overflow:auto;padding:12px 5%}
-.cat{background:white;padding:13px 17px;border-radius:5px;white-space:nowrap;cursor:pointer}
-.cat.active,.cat:hover{background:#f68b1e;color:white}
-.section{margin:18px 5%;background:white;padding:18px;border-radius:7px}
-.section h2{font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{border:1px solid #eee;border-radius:6px;overflow:hidden;background:white}
-.card img{width:100%;height:165px;object-fit:cover;background:#eee}
-.cardbody{padding:11px}
-.card h3{font-size:14px;min-height:32px}
-.price{font-size:17px;font-weight:bold;margin:8px 0}
-.stock{display:inline-block;background:#eee;color:#555;padding:6px 8px;font-size:11px;font-weight:bold}
-.card button{width:100%;padding:9px;margin-top:8px;border:0;border-radius:4px}
-.unavailable{background:#aaa;color:white;cursor:not-allowed}
-.details{background:#333;color:white}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters input,.filters select{padding:10px;border:1px solid #ddd;border-radius:4px}
-.service{background:#fff7ed;padding:17px;border:1px solid #f5d3aa;border-radius:7px;margin:12px 0}
-footer{background:#222;color:white;padding:28px 5%;margin-top:25px}
-footer a{color:#ffc06e}
-.footergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-footer p{font-size:14px;line-height:1.7}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:12px}
-.modalbox{background:white;padding:20px;border-radius:8px;width:min(500px,100%);max-height:90vh;overflow:auto}
-.modalbox input,.modalbox select,.modalbox textarea{width:100%;padding:11px;margin:7px 0 12px;border:1px solid #ccc;border-radius:4px}
-.close{float:right;padding:8px;border:0}
-.whatsapp{position:fixed;right:15px;bottom:16px;background:#20b85a;color:white;padding:14px 17px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:8}
-.small{font-size:12px;color:#777}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{font-size:12px}.hero h1{font-size:24px}}
-@media(max-width:420px){.card img{height:125px}.cardbody{padding:8px}.logo{font-size:19px}}
-</style>
-</head>
-<body>
+🛍️ SHOP OUR COLLECTION
+🔥 LIMITED-TIME ROYAL GLOW OFFERS!
+Contact us on WhatsApp for current deals and availability.
 
-<header>
-<div class="top">Welcome to Royal Glow Jewellery | Ruiru Town, Kenya</div>
-<div class="nav">
-<div class="logo">ROYAL GLOW ✨</div>
-<div class="search">
-<input id="search" placeholder="Search products..." oninput="render()">
-<button onclick="render()">Search</button>
-</div>
-<a href="#products">Shop</a>
-<a href="#kids">Kids Store</a>
-<a href="#services">Services</a>
-<a href="#" onclick="showCart();return false">Order</a>
-</div>
-</header>
+24:00:00
+OFFER COUNTDOWN
+All Products
+Jewellery
+Perfumes
+Fashion
+Accessories
+Kids Store
+Discover Our Products
 
-<section class="hero">
-<h1>Welcome to <strong>Royal Glow</strong></h1>
-<p>Your family shopping destination.</p>
-<p>Jewellery • Perfumes • Fashion • Kids Products • Beauty Services</p>
-<strong>Shop online. We deliver to you!</strong>
-</section>
+Sort products
+🧸 Royal Glow Kids Store
+Kids clothing, baby essentials, shoes, toys, school supplies and accessories.
 
-<div class="categories">
-<div class="cat active" onclick="setCategory('All',this)">All Products</div>
-<div class="cat" onclick="setCategory('Jewellery',this)">Jewellery</div>
-<div class="cat" onclick="setCategory('Perfumes',this)">Perfumes</div>
-<div class="cat" onclick="setCategory('Fashion',this)">Fashion</div>
-<div class="cat" onclick="setCategory('Accessories',this)">Accessories</div>
-<div class="cat" onclick="setCategory('Kids',this)">Kids Store</div>
-</div>
+All listed products are currently OUT OF STOCK. Contact us to confirm when items will be available.
 
-<section class="section" id="products">
-<h2>Discover Our Products</h2>
-<div class="filters">
-<select id="sort" onchange="render()">
-<option value="default">Sort products</option>
-<option value="az">Name A-Z</option>
-<option value="za">Name Z-A</option>
-</select>
-</div>
-<div class="grid" id="productgrid"></div>
-</section>
+Beauty & Personal Services
+✨ Piercing Services
+Price: KSh 150
 
-<section class="section" id="kids">
-<h2>🧸 Royal Glow Kids Store</h2>
-<p>Clothing, shoes, toys, school supplies, baby essentials and accessories.</p>
-<div class="grid" id="kidsgrid"></div>
-</section>
+Enquire on WhatsApp
+🎨 Tattoo Services
+Starting from KSh 999, depending on design and placement.
 
-<section class="section" id="services">
-<h2>Beauty & Personal Services</h2>
-<div class="service">
-<h3>✨ Piercing Services</h3>
-<p>Price: <b>KSh 150</b></p>
-<button class="orange" onclick="bookService('Piercing')">Enquire on WhatsApp</button>
-</div>
-<div class="service">
-<h3>🎨 Tattoo Services</h3>
-<p>Starting from <b>KSh 999</b>, depending on size, design and placement.</p>
-<p>Door-to-door visits can be requested. Visit charges depend on your area.</p>
-<button class="orange" onclick="bookService('Tattoo')">Enquire on WhatsApp</button>
-</div>
-</section>
+Enquire on WhatsApp
+🚚 Delivery Information
+Ruiru
+KSh 50
+Juja
+KSh 100
+Other areas
+KSh 100
+Pickup
+Free
+Delivery is handled by Royal Glow. Confirm your exact location before ordering.
 
-<section class="section">
-<h2>🚚 Delivery Information</h2>
-<p>Ruiru: <b>KSh 50</b></p>
-<p>Juja: <b>KSh 100</b></p>
-<p>Other areas: <b>KSh 100</b></p>
-<p>Pickup: <b>Free</b></p>
-<p>Delivery is handled by Royal Glow.</p>
-</section>
+Royal Glow Jewellery
+Your family shopping destination in Ruiru, Kenya.
 
-<footer>
-<div class="footergrid">
-<div><h3>Royal Glow Jewellery</h3><p>Your family shopping destination in Ruiru, Kenya.</p></div>
-<div><h3>Contact Us</h3><p>WhatsApp: 0758975309<br>Call: 0104125655<br>Ruiru Town</p></div>
-<div><h3>Customer Care</h3><p>Product enquiries<br>Delivery enquiries<br>Service bookings</p></div>
-</div>
-<hr>
-<p>© 2026 Royal Glow Jewellery. All rights reserved.</p>
-<p>Website designed by rajulmoviehub@gmail.com</p>
-</footer>
+Contact Us
+WhatsApp: 0758975309
+Call: 0104125655
+Ruiru Town
 
-<a class="whatsapp" href="https://wa.me/254758975309" target="_blank">WhatsApp Us</a>
+Customer Care
+Product enquiries
+Delivery enquiries
+Service bookings
+© 2026 Royal Glow Jewellery. All rights reserved.
 
-<div class="modal" id="cartmodal">
-<div class="modalbox">
-<button class="close" onclick="closeModal()">Close ✕</button>
-<h2>Order Enquiry</h2>
-<form onsubmit="checkout(event)">
-<label>Full name</label>
-<input id="customer" placeholder="Your full name" required>
-<label>Phone number</label>
-<input id="phone" placeholder="Your phone number" required>
-<label>Delivery area</label>
-<select id="area" onchange="updateFee()" required>
-<option value="">Choose area</option>
-<option value="Ruiru">Ruiru</option>
-<option value="Juja">Juja</option>
-<option value="Other">Other areas</option>
-<option value="Pickup">Pickup</option>
-</select>
-<label>Estate / location</label>
-<input id="location" placeholder="Enter your location">
-<p>Delivery fee: <b id="fee">Choose an area</b></p>
-<label>What would you like to order?</label>
-<textarea id="notes" placeholder="Write products or service you want"></textarea>
-<button class="orange" type="submit">Send enquiry on WhatsApp</button>
-<p class="small">Products are currently marked OUT OF STOCK. Contact us to confirm availability.</p>
-</form>
-</div>
-</div>
-
-<script>
-const products=[
-["Gold-tone necklace","Jewellery","Ask for price","https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f"],
-["Elegant earrings","Jewellery","Ask for price","https://images.unsplash.com/photo-1535632066927-ab7c9ab60908"],
-["Bracelet collection","Jewellery","Ask for price","https://images.unsplash.com/photo-1611591437281-460bfbe1220a"],
-["Fashion rings","Jewellery","Ask for price","https://images.unsplash.com/photo-1605100804763-247f67b3557e"],
-["Women's watch","Accessories","Ask for price","https://images.unsplash.com/photo-1523275335684-37898b6baf30"],
-["Fashion sunglasses","Accessories","Ask for price","https://images.unsplash.com/photo-1511499767150-a48a237f0083"],
-["Ladies perfume","Perfumes","Ask for price","https://images.unsplash.com/photo-1541643600914-78b084683601"],
-["Luxury fragrance","Perfumes","Ask for price","https://images.unsplash.com/photo-1594035910387-fea47794261f"],
-["Women's panties","Fashion","KSh 200","https://images.unsplash.com/photo-1584917865442-de89df76afd3"],
-["Thongs / G-strings","Fashion","KSh 200","https://images.unsplash.com/photo-1566174053879-31528523f8ae"],
-["Fashion handbag","Accessories","Ask for price","https://images.unsplash.com/photo-1584917865442-de89df76afd3"],
-["Hair accessories","Accessories","Ask for price","https://images.unsplash.com/photo-1522335789203-a06b24c1f578"],
-["Baby clothing","Kids","Ask for price","https://images.unsplash.com/photo-1519238263530-99bdd11df2ea"],
-["Kids outfits","Kids","Ask for price","https://images.unsplash.com/photo-1519457431-44ccd64a579b"],
-["Kids shoes","Kids","Ask for price","https://images.unsplash.com/photo-1514989940723-e8e51635b782"],
-["Baby shoes","Kids","Ask for price","https://images.unsplash.com/photo-1519689680058-324335c77eba"],
-["Kids toys","Kids","Ask for price","https://images.unsplash.com/photo-1558060370-d644479cb6f7"],
-["Teddy bears","Kids","Ask for price","https://images.unsplash.com/photo-1559454403-b8fb88521f11"],
-["School bags","Kids","Ask for price","https://images.unsplash.com/photo-1553062407-98eeb64c6a62"],
-["School supplies","Kids","Ask for price","https://images.unsplash.com/photo-1455390582262-044cdead277a"],
-["Kids hair accessories","Kids","Ask for price","https://images.unsplash.com/photo-1522335789203-a06b24c1f578"],
-["Kids jewellery","Kids","Ask for price","https://images.unsplash.com/photo-1617038220319-276d3cfab638"]
-];
-
-let category="All";
-
-function card(p){
-return `<div class="card">
-<img src="${p[3]}?auto=format&fit=crop&w=500&q=75" alt="${p[0]}" loading="lazy">
-<div class="cardbody">
-<h3>${p[0]}</h3>
-<div class="price">${p[2]}</div>
-<span class="stock">OUT OF STOCK</span>
-<button class="unavailable" disabled>Currently unavailable</button>
-<button class="details" onclick="enquire('${p[0]}')">Ask about product</button>
-</div></div>`;
-}
-
-function render(){
-let term=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>(category==="All"||p[1]===category)&&p[0].toLowerCase().includes(term));
-let sort=document.getElementById("sort").value;
-if(sort==="az")list.sort((a,b)=>a[0].localeCompare(b[0]));
-if(sort==="za")list.sort((a,b)=>b[0].localeCompare(a[0]));
-document.getElementById("productgrid").innerHTML=list.map(card).join("")||"<p>No products found.</p>";
-document.getElementById("kidsgrid").innerHTML=products.filter(p=>p[1]==="Kids").map(card).join("");
-}
-
-function setCategory(c,el){
-category=c;
-document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
-el.classList.add("active");
-render();
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-
-function enquire(name){
-let msg="Hello Royal Glow, I am enquiring about "+name+". Is it available?";
-window.open("https://wa.me/254758975309?text="+encodeURIComponent(msg),"_blank");
-}
-
-function bookService(name){
-let msg="Hello Royal Glow, I would like to enquire about "+name+" services.";
-window.open("https://wa.me/254758975309?text="+encodeURIComponent(msg),"_blank");
-}
-
-function showCart(){
-document.getElementById("cartmodal").style.display="flex";
-}
-function closeModal(){
-document.getElementById("cartmodal").style.display="none";
-}
-
-function updateFee(){
-let area=document.getElementById("area").value;
-let fee=area==="Ruiru"?50:area==="Pickup"?0:area?100:null;
-document.getElementById("fee").textContent=fee===null?"Choose an area":fee===0?"Free":"KSh "+fee;
-}
-
-function checkout(e){
-e.preventDefault();
-let name=document.getElementById("customer").value;
-let phone=document.getElementById("phone").value;
-let area=document.getElementById("area").value;
-let location=document.getElementById("location").value;
-let notes=document.getElementById("notes").value;
-let fee=area==="Ruiru"?50:area==="Pickup"?0:100;
-let msg=`Hello Royal Glow Jewellery. I want to make an order enquiry.
-Name: ${name}
-Phone: ${phone}
-Area: ${area}
-Location: ${location}
-Delivery fee: KSh ${fee}
-Products/service: ${notes}`;
-window.open("https://wa.me/254758975309?text="+encodeURIComponent(msg),"_blank");
-}
-
-render();
-</script>
-</body>
-</html>
-
-HTML
+WhatsApp Us
