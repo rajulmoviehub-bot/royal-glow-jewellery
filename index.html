@@ -1,162 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Royal Glow Jewellery • Ruiru Town, Kenya</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111"><title>Royal Glow Jewellery | Ruiru, Kenya</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff7fb;color:#222}
-header{background:#111;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header b{color:#ffcc00;font-size:20px}
-header button{background:#ffcc00;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;margin-left:5px}
-.hero{background:linear-gradient(135deg,#ff007a,#ffcc00);color:#fff;text-align:center;padding:35px 15px}
-.hero h1{font-size:32px}
-.hero p{margin:10px 0}
-.btn{background:#fff;color:#ff007a;padding:12px 20px;border-radius:25px;display:inline-block;text-decoration:none;font-weight:bold;margin-top:10px}
-.bar{background:#111;color:#fff;text-align:center;padding:10px;font-size:13px}
-.section{padding:20px 15px;max-width:1000px;margin:auto}
-h2{margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fff;text-align:center;padding-bottom:10px}
-.card img{width:100%;height:150px;object-fit:cover;background:#ffeef5}
-.card h3{font-size:15px;margin:8px 5px}
-.price{color:#ff007a;font-weight:bold}
-.card button{background:#111;color:#fff;border:none;padding:8px 15px;border-radius:20px;cursor:pointer;margin-top:5px}
-.cat{display:flex;gap:8px;overflow:auto;padding-bottom:10px}
-.cat span{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
-.cat span.active{background:#111;color:#fff}
-.service{background:#fff;border-radius:12px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-footer{background:#111;color:#ccc;padding:25px 15px;text-align:center;font-size:13px}
-footer a{color:#ffcc00;text-decoration:none}
-/* Modal */
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;justify-content:center;align-items:center}
-.modal.active{display:flex}
-.box{background:#fff;width:92%;max-width:380px;padding:22px;border-radius:16px}
-.box h2{text-align:center}
-.box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
-.box button{width:100%;padding:12px;background:#ff007a;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
-.link{color:#ff007a;text-align:center;display:block;margin-top:10px;cursor:pointer;font-size:13px}
-.close{float:right;cursor:pointer;font-size:20px}
-#userName{color:#ffcc00}
-</style>
-</head>
+:root{--black:#111;--pink:#ff007a;--gold:#ffcc00;--bg:#fff7fb;--muted:#777;--line:#eee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#222;font-family:Arial,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}button{border:0}.top{background:#090909;color:#fff;padding:8px 4%;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.top a{color:var(--gold);text-decoration:none}.header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #00000012;padding:12px 4%;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.logo{font-weight:900;font-size:22px;color:var(--black);white-space:nowrap}.logo span{color:var(--pink)}.search{display:flex;flex:1;min-width:190px}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:8px 0 0 8px;min-width:0}.search button,.primary{background:var(--pink);color:#fff;padding:12px 17px;border-radius:0 8px 8px 0;font-weight:bold}.navbtn{background:#fff;border:1px solid #eee;border-radius:8px;padding:10px}.hero{background:linear-gradient(120deg,#ed0070,#ff9b22);color:#fff;text-align:center;padding:48px 15px}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px}.hero p{margin:8px}.hero .cta{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:13px 22px;border-radius:25px;margin-top:14px;font-weight:bold}.ticker{background:#111;color:#fff;padding:10px;text-align:center;font-size:13px}.wrap{max-width:1180px;margin:auto;padding:24px 15px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 15px}.sectionhead h2{margin:0;font-size:22px}.muted{color:var(--muted);font-size:13px}.cats{display:flex;gap:9px;overflow:auto;padding:3px 0 15px}.cats button{white-space:nowrap;background:#fff;border:1px solid #ddd;border-radius:22px;padding:10px 16px}.cats button.active{background:#111;color:#fff}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}.product img{width:100%;height:170px;object-fit:cover;background:#ffe5f0}.pbody{padding:12px}.product h3{font-size:15px;margin:0 0 8px;min-height:34px}.price{font-weight:bold;color:var(--pink);font-size:17px}.old{color:#999;text-decoration:line-through;font-size:12px;margin-left:5px}.tag{display:inline-block;background:#fff0f6;color:var(--pink);font-size:11px;padding:5px 8px;border-radius:12px;margin-bottom:8px}.actions{display:flex;gap:7px;margin-top:10px}.actions button{flex:1;padding:9px;border-radius:7px;background:#111;color:#fff;font-size:12px}.actions .wish{flex:0 0 38px;background:#fff0f6;color:var(--pink)}.bannergrid{display:grid;grid-template-columns:2fr 1fr;gap:14px}.promo{border-radius:14px;padding:24px;background:#1a1a1a;color:#fff;min-height:130px}.promo.gold{background:#ffcc00;color:#111}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:15px 0}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.service{background:#fff;padding:17px;border:1px solid var(--line);border-radius:12px}.service b{display:block;margin-bottom:6px}.delivery{line-height:1.9}.footer{background:#111;color:#ddd;padding:35px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;font-size:13px}.footer h3{color:#fff}.footer a{color:#ffcc00;display:block;margin:8px 0;text-decoration:none}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{background:#fff;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:22px;position:relative}.dialog h2{margin-top:0}.close{position:absolute;right:14px;top:10px;background:#eee;border-radius:50%;width:32px;height:32px}.field{display:block;width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:8px 0}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.wide{width:100%;padding:12px;border-radius:8px;background:var(--pink);color:#fff;font-weight:bold;margin-top:8px}.dark{background:#111;color:#fff}.soft{background:#fff0f6;color:var(--pink)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabs button{padding:9px 12px;background:#f5f5f5;border-radius:8px}.tabs button.active{background:#111;color:#fff}.hidden{display:none!important}.cartline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:12px 0;align-items:center}.qty button{padding:5px 9px;background:#eee;border-radius:5px}.notice{padding:11px;background:#fff7d6;border-radius:8px;font-size:13px;margin:10px 0}.stars{color:#f4a900}.adminbox{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0}.small{font-size:12px}.empty{text-align:center;padding:25px;color:#777}.floating{position:fixed;right:15px;bottom:15px;background:#16a34a;color:#fff;padding:13px 17px;border-radius:30px;text-decoration:none;z-index:25;box-shadow:0 4px 14px #0003}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.header{gap:8px}.logo{font-size:19px}.navbtn{padding:8px;font-size:12px}.hero{padding:35px 12px}.bannergrid{grid-template-columns:1fr}.services{grid-template-columns:1fr}.footer{grid-template-columns:1fr 1fr}.product img{height:140px}}
+</style></head>
 <body>
-
-<header>
-  <div>✨ <b>ROYAL GLOW</b> • RUIRU</div>
-  <div>
-    <span id="userName"></span>
-    <button onclick="openModal('login')">Login</button>
-    <button onclick="openModal('register')">Register</button>
-  </div>
-</header>
-
-<div class="hero">
-  <h1>ROYAL GLOW ✨</h1>
-  <p>Beauty • Style • Family Shopping in Ruiru</p>
-  <p><b>New Fashion Jewellery From KSh 200</b></p>
-  <a class="btn" href="https://wa.me/254758975309?text=Hi%20Royal%20Glow,%20nataka%20ku-order">Order on WhatsApp</a>
-  <p style="font-size:13px;margin-top:10px">📞 0104125655 | 💬 0758975309</p>
+<div class="top"><span>Welcome to Royal Glow Jewellery • Ruiru Town, Kenya</span><span>Call: <a href="tel:0104125655">0104125655</a> | WhatsApp: <a href="https://wa.me/254758975309">0758975309</a></span></div>
+<header class="header"><div class="logo">✨ ROYAL <span>GLOW</span></div><div class="search"><input id="searchInput" placeholder="Search products, brands and categories..." oninput="renderProducts()"><button onclick="renderProducts()">Search</button></div><button class="navbtn" onclick="openModal('account')">👤 Account</button><button class="navbtn" onclick="showWishlist()">♡ Wishlist <span id="wishCount">0</span></button><button class="navbtn" onclick="showCart()">🛒 Cart <span id="cartCount">0</span></button></header>
+<nav class="ticker">✨ NEW STYLES • JEWELLERY • PERFUMES • FASHION • KIDS COLLECTIONS • LIMITED-TIME OFFERS • RUIRU DELIVERY ✨</nav>
+<section class="hero"><h1>ROYAL GLOW ✨</h1><p>Beauty • Style • Family Shopping in Ruiru</p><h3>Discover Your Everyday Glow</h3><p>Jewellery, perfumes, fashion, accessories and kids collections.</p><a class="cta" href="#shop">START SHOPPING</a><p class="small">Ruiru Town, Kenya • Delivery available</p></section>
+<div class="ticker">🚚 Ruiru Delivery KSh 50 • Juja KSh 100 • Other Areas KSh 100 • Pickup FREE</div>
+<main>
+<section class="wrap"><div class="bannergrid"><div class="promo"><span class="tag">ROYAL GLOW DEALS</span><h2>Fresh Finds. Beautiful Prices.</h2><p>Explore this week's featured collection.</p><a class="cta" href="#shop">Shop deals</a></div><div class="promo gold"><h2>✨ Need a gift?</h2><p>Find something special for someone special.</p><b>Shop Royal Glow</b></div></div></section>
+<section class="wrap" id="shop"><div class="sectionhead"><h2>🔥 This Week's Hot Deals</h2><span class="muted">Offers may change</span></div><div class="cats" id="categories"><button class="active" onclick="setCategory('All',this)">All</button><button onclick="setCategory('Jewellery',this)">Jewellery</button><button onclick="setCategory('Perfumes',this)">Perfumes</button><button onclick="setCategory('Fashion',this)">Fashion</button><button onclick="setCategory('Accessories',this)">Accessories</button><button onclick="setCategory('Kids Store',this)">Kids Store</button></div><div class="row" style="margin-bottom:14px"><select class="field" id="sortSelect" onchange="renderProducts()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name</option></select><select class="field" id="priceFilter" onchange="renderProducts()"><option value="all">All prices</option><option value="200">Up to KSh 200</option><option value="500">Up to KSh 500</option><option value="1000">Up to KSh 1,000</option></select></div><div class="grid" id="productGrid"></div></section>
+<section class="wrap">
+<div class="sectionhead"><h2>⭐ Popular Collections</h2></div>
+<div class="grid">
+<div class="promo"><h3>💍 Jewellery</h3><p>Everyday elegance.</p><a class="cta" href="#shop">Shop now</a></div>
+<div class="promo gold"><h3>🌸 Perfumes</h3><p>Find your fragrance.</p><a class="cta" href="#shop">Explore</a></div>
+<div class="promo"><h3>👜 Fashion</h3><p>Style your look.</p><a class="cta" href="#shop">Discover</a></div>
+<div class="promo gold"><h3>🧸 Kids Store</h3><p>Little things, big smiles.</p><a class="cta" href="#shop">Shop kids</a></div>
 </div>
+</section>
 
-<div class="bar">🚚 Ruiru Delivery KSh 50 • Juja KSh 100 • Pickup FREE | 🔥 LIMITED-TIME OFFERS</div>
-
-<div class="section">
-  <h2>🔥 This Week's Hot Deals</h2>
-  <div class="grid">
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Earrings"><h3>Elegant Earrings</h3><div class="price">KSh 200</div><button onclick="order('Elegant Earrings')">Order / Enquire</button></div>
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Necklace"><h3>Gold-tone Necklace</h3><div class="price">KSh 200</div><button onclick="order('Gold-tone Necklace')">Order / Enquire</button></div>
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Bracelet"><h3>Bracelet Collection</h3><div class="price">KSh 200</div><button onclick="order('Bracelet Collection')">Order / Enquire</button></div>
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Ring"><h3>Classic Rings</h3><div class="price">KSh 200</div><button onclick="order('Classic Rings')">Order / Enquire</button></div>
-  </div>
+<section class="wrap">
+<div class="sectionhead"><h2>✨ Beauty & Services</h2></div>
+<div class="services">
+<div class="service"><b>🎯 Piercing Services</b><p>Safe and quick service.</p><strong>KSh 150</strong><button class="wide" onclick="bookService('Piercing')">Book now</button></div>
+<div class="service"><b>🎨 Tattoo Services</b><p>Small to large designs. Door-to-door enquiry available.</p><strong>From KSh 999</strong><button class="wide" onclick="bookService('Tattoo')">Book now</button></div>
+<div class="service"><b>🎁 Gift Shopping</b><p>Ask us for gift recommendations.</p><button class="wide" onclick="bookService('Gift shopping')">Enquire</button></div>
 </div>
+</section>
 
-<div class="section">
-  <h2>🛍️ Shop Our Collection</h2>
-  <div class="cat">
-    <span class="active">All</span><span>Jewellery</span><span>Perfumes</span><span>Fashion</span><span>Kids Store</span>
-  </div>
-  <div class="grid">
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Perfume"><h3>Ladies Perfume</h3><div class="price">Contact for price</div><button onclick="order('Ladies Perfume')">Enquire</button></div>
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Handbag"><h3>Fashion Handbag</h3><div class="price">Contact for price</div><button onclick="order('Fashion Handbag')">Enquire</button></div>
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Kids"><h3>Kids Clothing</h3><div class="price">Contact for price</div><button onclick="order('Kids Clothing')">Enquire</button></div>
-    <div class="card"><img src="https://via.placeholder.com/400x300?text=Toys"><h3>Toys & Games</h3><div class="price">Contact for price</div><button onclick="order('Toys & Games')">Enquire</button></div>
-  </div>
+<section class="wrap">
+<div class="sectionhead"><h2>🚚 Delivery Information</h2></div>
+<div class="panel delivery">
+<p>Ruiru: <b>KSh 50</b></p>
+<p>Juja: <b>KSh 100</b></p>
+<p>Other areas: <b>KSh 100</b></p>
+<p>Pickup: <b>FREE</b></p>
+<p class="muted">Choose your delivery area at checkout to see the delivery fee.</p>
 </div>
+</section>
 
-<div class="section">
-  <h2>✨ Beauty & Services</h2>
-  <div class="service"><div><b>🎯 Piercing Services</b><br><small>Safe & Quick</small></div><b>KSh 150</b></div>
-  <div class="service"><div><b>🎨 Tattoo Services</b><br><small>From small to big designs • Door-to-door available</small></div><b>From KSh 999</b></div>
-  <a class="btn" style="background:#111;color:#fff" href="https://wa.me/254758975309?text=Hi,%20nataka%20kubook%20service">Book Service on WhatsApp</a>
+<section class="wrap">
+<div class="sectionhead"><h2>💬 Customer Support</h2></div>
+<div class="panel">
+<p>Need help with a product, order or delivery?</p>
+<a class="wide" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/254758975309?text=Hi%20Royal%20Glow%2C%20I%20need%20help">Chat on WhatsApp</a>
+<p class="muted" style="margin-top:10px">Call: 0104125655</p>
 </div>
+</section>
 
-<div class="section">
-  <h2>🚚 Delivery Information</h2>
-  <p>Ruiru - <b>KSh 50</b> | Juja - <b>KSh 100</b> | Other Areas - <b>KSh 100</b> | Pickup - <b>FREE</b></p>
-  <p style="font-size:13px;margin-top:8px">Confirm your exact location before ordering.</p>
-</div>
-
-<footer>
-  <b style="color:#fff">ROYAL GLOW JEWELLERY</b><br>
-  Ruiru Town, Kenya | WhatsApp: 0758975309 | Call: 0104125655<br><br>
-  © 2026 Royal Glow Jewellery. All rights reserved.
+<footer class="footer">
+<div><h3>✨ ROYAL GLOW</h3><p>Beauty • Style • Family Shopping</p><p>Ruiru Town, Kenya</p></div>
+<div><h3>Shop</h3><a href="#shop">Jewellery</a><a href="#shop">Perfumes</a><a href="#shop">Fashion</a><a href="#shop">Kids Store</a></div>
+<div><h3>Customer Care</h3><a href="#" onclick="openModal('account');return false">My Account</a><a href="#" onclick="showCart();return false">My Cart</a><a href="#" onclick="showOrders();return false">My Orders</a><a href="https://wa.me/254758975309">Contact Us</a></div>
+<div><h3>Information</h3><a href="#" onclick="openModal('terms');return false">Terms & Conditions</a><a href="#" onclick="openModal('privacy');return false">Privacy Notice</a><a href="#" onclick="openModal('returns');return false">Returns Policy</a></div>
 </footer>
+<div class="ticker">© 2026 Royal Glow Jewellery. All rights reserved.</div>
+<a class="floating" href="https://wa.me/254758975309">WhatsApp Us</a>
 
-<!-- LOGIN MODAL -->
-<div id="loginModal" class="modal"><div class="box">
-  <span class="close" onclick="closeModal()">×</span>
-  <h2>Welcome Back ✨</h2>
-  <input id="loginPhone" placeholder="Phone Number e.g 0758975309">
-  <input id="loginPass" type="password" placeholder="Password">
-  <button onclick="doLogin()">Login</button>
-  <span class="link" onclick="openModal('register')">Don't have account? Register here</span>
-  <span class="link">Forgot password?</span>
-</div></div>
-
-<!-- REGISTER MODAL -->
-<div id="registerModal" class="modal"><div class="box">
-  <span class="close" onclick="closeModal()">×</span>
-  <h2>Create Account ✨</h2>
-  <input id="regName" placeholder="Full Name">
-  <input id="regPhone" placeholder="Phone Number / WhatsApp">
-  <input id="regEmail" placeholder="Email Address">
-  <input id="regPass" type="password" placeholder="Create Password">
-  <label style="font-size:12px"><input type="checkbox" id="agree" style="width:auto"> I agree to Terms & Privacy Notice</label>
-  <button onclick="doRegister()">Create Account</button>
-  <span class="link" onclick="openModal('login')">Already have account? Login</span>
+<!-- GENERAL MODAL -->
+<div class="modal" id="mainModal">
+<div class="dialog">
+<button class="close" onclick="closeModal()">×</button>
+<div id="modalContent"></div>
 </div></div>
 
 <script>
+const WA="254758975309";
+const products=[
+{id:1,name:"Elegant Earrings",category:"Jewellery",price:200,old:300,image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500",deal:true},
+{id:2,name:"Gold-tone Necklace",category:"Jewellery",price:200,old:350,image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500",deal:true},
+{id:3,name:"Bracelet Collection",category:"Jewellery",price:200,old:300,image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500"},
+{id:4,name:"Classic Rings",category:"Jewellery",price:200,old:300,image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500"},
+{id:5,name:"Ladies Perfume",category:"Perfumes",price:500,old:650,image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"},
+{id:6,name:"Fashion Handbag",category:"Fashion",price:700,old:900,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
+{id:7,name:"Kids Clothing",category:"Kids Store",price:500,old:650,image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"},
+{id:8,name:"Toys & Games",category:"Kids Store",price:350,old:450,image:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500"},
+{id:9,name:"Fashion Sunglasses",category:"Accessories",price:300,old:400,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"},
+{id:10,name:"Ladies Watch",category:"Accessories",price:800,old:1000,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{id:11,name:"Jewellery Gift Set",category:"Jewellery",price:450,old:600,image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500"},
+{id:12,name:"Fashion Accessories",category:"Fashion",price:250,old:350,image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500"}
+];
+let category="All";
+let cart=JSON.parse(localStorage.getItem("rg_cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("rg_wishlist")||"[]");
+let currentUser=JSON.parse(localStorage.getItem("rg_customer")||"null");
+
+function money(n){return "KSh "+Number(n).toLocaleString("en-KE")}
+function save(){localStorage.setItem("rg_cart",JSON.stringify(cart));localStorage.setItem("rg_wishlist",JSON.stringify(wishlist));updateCounts()}
+function updateCounts(){
+document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);
+document.getElementById("wishCount").textContent=wishlist.length;
+}
+function setCategory(c,el){
+category=c;
+document.querySelectorAll("#categories button").forEach(b=>b.classList.remove("active"));
+el.classList.add("active");renderProducts();
+}
+function renderProducts(){
+let q=(document.getElementById("searchInput").value||"").toLowerCase();
+let max=document.getElementById("priceFilter").value;
+let sort=document.getElementById("sortSelect").value;
+let list=products.filter(p=>(category==="All"||p.category===category)&&
+(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))&&
+(max==="all"||p.price<=Number(max)));
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+<article class="product">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<div class="pbody">
+${p.deal?'<span class="tag">🔥 HOT DEAL</span>':''}
+<h3>${p.name}</h3>
+<div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div>
+<div class="small stars">★★★★★ <span class="muted">Customer favourite</span></div>
+<div class="actions">
+<button onclick="addCart(${p.id})">Add to Cart</button>
+<button class="wish" onclick="toggleWish(${p.id})">♡</button>
+</div>
+<button class="wide" onclick="buyNow(${p.id})">Buy Now</button>
+<button class="wide dark" onclick="productDetails(${p.id})">View Details</button>
+</div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
+}
+function addCart(id){
+let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);
+if(item)item.qty++;else cart.push({id,qty:1});
+save();alert(p.name+" added to cart!");
+}
+function buyNow(id){addCart(id);showCart()}
+function toggleWish(id){
+if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);else wishlist.push(id);
+save();alert("Wishlist updated");
+}
+function productDetails(id){
+let p=products.find(x=>x.id===id);
+openContent(`<h2>${p.name}</h2><img src="${p.image}" style="width:100%;max-height:240px;object-fit:contain"><h3 class="price">${money(p.price)}</h3><p>Category: ${p.category}</p><p>Contact Royal Glow to confirm product availability and details.</p><button class="wide" onclick="addCart(${p.id})">Add to Cart</button><button class="wide dark" onclick="sendProduct(${p.id})">Ask on WhatsApp</button>`);
+}
+function sendProduct(id){
+let p=products.find(x=>x.id===id);
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Royal Glow, I am interested in "+p.name+" - "+money(p.price)),"_blank");
+}
+function showWishlist(){
+openContent("<h2>♡ My Wishlist</h2>"+(wishlist.length?wishlist.map(id=>{let p=products.find(x=>x.id===id);return p?`<div class='cartline'><span>${p.name} - ${money(p.price)}</span><button onclick='addCart(${id})'>Add to Cart</button></div>`:""}).join(""):"<div class='empty'>Your wishlist is empty.</div>"));
+}
+function showCart(){
+let subtotal=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+openContent(`<h2>🛒 Shopping Cart</h2><div id="cartLines">${cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cartline"><div><b>${p.name}</b><br><span class="price">${money(p.price*x.qty)}</span></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${p.id},1)">+</button></div><button onclick="removeCart(${p.id})">Remove</button></div>`}).join(""):"<div class='empty'>Your cart is empty.</div>"}</div><h3>Subtotal: ${money(subtotal)}</h3><button class="wide" ${cart.length?"":"disabled"} onclick="checkout()">Proceed to Checkout</button>`);
+}
+function changeQty(id,d){let x=cart.find(y=>y.id===id);if(x)x.qty+=d;cart=cart.filter(y=>y.qty>0);save();showCart()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save();showCart()}
 function openModal(type){
-  document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active'));
-  if(type=='login') document.getElementById('loginModal').classList.add('active');
-  else document.getElementById('registerModal').classList.add('active');
+if(type==="account"){openContent(accountHTML());return}
+if(type==="terms"){openContent("<h2>Terms & Conditions</h2><p>Product availability, prices and delivery arrangements are confirmed before order acceptance. Customers should provide accurate contact and delivery details.</p>");return}
+if(type==="privacy"){openContent("<h2>Privacy Notice</h2><p>Royal Glow uses the information customers provide to respond to enquiries and coordinate orders. Do not submit sensitive passwords or payment details through WhatsApp.</p>");return}
+if(type==="returns"){openContent("<h2>Returns Policy</h2><p>Contact Royal Glow with your order details if a product arrives damaged or incorrect. Return eligibility and arrangements must be confirmed with customer support.</p>");return}
 }
-function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active')); }
-function doRegister(){
-  let name=document.getElementById('regName').value;
-  let phone=document.getElementById('regPhone').value;
-  let pass=document.getElementById('regPass').value;
-  if(!name||!phone||!pass) return alert('Jaza Name, Phone na Password');
-  if(!document.getElementById('agree').checked) return alert('Tick Terms kwanza');
-  localStorage.setItem('rg_user', JSON.stringify({name,phone,pass}));
-  alert('Karibu '+name+'! Account imeundwa. Sasa login.');
-  openModal('login');
+function closeModal(){document.getElementById("mainModal").classList.remove("show")}
+function openContent(html){document.getElementById("modalContent").innerHTML=html;document.getElementById("mainModal").classList.add("show")}
+function accountHTML(){
+return `<h2>👤 My Account</h2>${currentUser?`<p>Welcome, <b>${currentUser.name}</b></p><p>${currentUser.phone}</p><button class="wide" onclick="showOrders()">My Orders</button><button class="wide dark" onclick="logout()">Logout</button>`:`<div class="tabs"><button class="active" onclick="authTab('login')">Login</button><button onclick="authTab('register')">Create Account</button></div><div id="authArea">${loginHTML()}</div>`}`;
 }
-function doLogin(){
-  let phone=document.getElementById('loginPhone').value;
-  let pass=document.getElementById('loginPass').value;
-  let user=JSON.parse(localStorage.getItem('rg_user')||'null');
-  if(user && user.phone==phone && user.pass==pass){
-    document.getElementById('userName').innerText='Hi, '+user.name.split(' ')[0]+' 👋';
-    closeModal(); alert('Welcome back '+user.name);
-  } else { alert('Phone ama Password si sahihi. Register kwanza kama huna account.'); }
+function loginHTML(){return `<h3>Welcome back</h3><input class="field" id="loginPhone" placeholder="Phone number"><input class="field" id="loginPass" type="password" placeholder="Password"><button class="wide" onclick="login()">Login</button><button class="wide soft" onclick="authTab('register')">Create account</button><p class="small muted">Demo account only. Do not reuse an important password.</p>`}
+function registerHTML(){return `<h3>Create your account</h3><input class="field" id="regName" placeholder="Full name"><input class="field" id="regPhone" placeholder="Phone number"><input class="field" id="regEmail" type="email" placeholder="Email address"><input class="field" id="regPass" type="password" placeholder="Create password"><label><input type="checkbox" id="agree"> I agree to Terms & Privacy</label><button class="wide" onclick="register()">Create Account</button><button class="wide soft" onclick="authTab('login')">Already have account? Login</button>`}
+function authTab(t){document.getElementById("authArea").innerHTML=t==="login"?loginHTML():registerHTML()}
+function register(){
+let name=document.getElementById("regName").value.trim(),phone=document.getElementById("regPhone").value.trim(),email=document.getElementById("regEmail").value.trim(),pass=document.getElementById("regPass").value;
+if(!name||!phone||!email||pass.length<6)return alert("Fill all fields. Password must have at least 6 characters.");
+if(!document.getElementById("agree").checked)return alert("Please accept Terms & Privacy.");
+let users=JSON.parse(localStorage.getItem("rg_users")||"[]");
+if(users.some(u=>u.phone===phone||u.email===email))return alert("This phone or email is already registered.");
+users.push({name,phone,email,pass});localStorage.setItem("rg_users",JSON.stringify(users));
+alert("Account created. You can now login.");authTab("login");
 }
-function order(product){
-  window.open('https://wa.me/254758975309?text='+encodeURIComponent('Hi Royal Glow, nataka '+product+' ya KSh 200'),'_blank');
+function login(){
+let phone=document.getElementById("loginPhone").value.trim(),pass=document.getElementById("loginPass").value;
+let users=JSON.parse(localStorage.getItem("rg_users")||"[]");
+let u=users.find(x=>x.phone===phone&&x.pass===pass);
+if(!u)return alert("Incorrect phone or password.");
+currentUser={name:u.name,phone:u.phone,email:u.email};localStorage.setItem("rg_customer",JSON.stringify(currentUser));
+openContent(accountHTML());
 }
+function logout(){currentUser=null;localStorage.removeItem("rg_customer");openContent(accountHTML())}
+</script>
+<script>
+function checkout(){
+if(!cart.length)return alert("Your cart is empty.");
+if(!currentUser)return openModal("account");
+openContent(`
+<h2>🚚 Checkout</h2>
+<p>Customer: <b>${currentUser.name}</b></p>
+<input class="field" id="deliveryPhone" placeholder="Delivery phone number" value="${currentUser.phone}">
+<select class="field" id="deliveryArea" onchange="updateDelivery()">
+<option value="">Choose delivery area</option>
+<option value="Ruiru">Ruiru - KSh 50</option>
+<option value="Juja">Juja - KSh 100</option>
+<option value="Other">Other areas - KSh 100</option>
+<option value="Pickup">Pickup - FREE</option>
+</select>
+<input class="field" id="deliveryLocation" placeholder="Enter exact delivery location">
+<textarea class="field" id="deliveryNotes" placeholder="Order notes"></textarea>
+<div class="panel">
+<p>Subtotal: <b id="checkoutSubtotal"></b></p>
+<p>Delivery: <b id="deliveryFee">Choose area</b></p>
+<h3>Total: <span id="checkoutTotal">Choose area</span></h3>
+</div>
+<button class="wide" onclick="placeOrder()">Place Order via WhatsApp</button>
+<p class="small muted">Your order is sent to Royal Glow for confirmation. Payment is arranged separately.</p>
+`);
+let sub=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+document.getElementById("checkoutSubtotal").textContent=money(sub);
+}
+function updateDelivery(){
+let area=document.getElementById("deliveryArea").value;
+let fee=area==="Ruiru"?50:(area==="Pickup"?0:(area?100:null));
+document.getElementById("deliveryFee").textContent=fee===null?"Choose area":money(fee);
+let sub=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+document.getElementById("checkoutTotal").textContent=fee===null?"Choose area":money(sub+fee);
+}
+function placeOrder(){
+let phone=document.getElementById("deliveryPhone").value.trim();
+let area=document.getElementById("deliveryArea").value;
+let location=document.getElementById("deliveryLocation").value.trim();
+let notes=document.getElementById("deliveryNotes").value.trim();
+if(!phone||!area)return alert("Please enter phone and choose delivery area.");
+if(area!=="Pickup"&&!location)return alert("Please enter your delivery location.");
+let fee=area==="Ruiru"?50:(area==="Pickup"?0:100);
+let sub=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+let lines=cart.map(x=>{let p=products.find(y=>y.id===x.id);return p.name+" x "+x.qty+" = "+money(p.price*x.qty)}).join("\n");
+let order={id:"RG"+Date.now(),customer:currentUser.name,phone,area,location,items:lines,subtotal:sub,delivery:fee,total:sub+fee,status:"Pending confirmation",date:new Date().toLocaleString()};
+let orders=JSON.parse(localStorage.getItem("rg_orders")||"[]");
+orders.push(order);localStorage.setItem("rg_orders",JSON.stringify(orders));
+let msg=`ROYAL GLOW ORDER\nOrder: ${order.id}\nCustomer: ${order.customer}\nPhone: ${phone}\nArea: ${area}\nLocation: ${location||"Pickup"}\n\n${lines}\n\nSubtotal: ${money(sub)}\nDelivery: ${money(fee)}\nTOTAL: ${money(sub+fee)}\nNotes: ${notes}\nPlease confirm availability and payment details.`;
+cart=[];save();
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+openContent("<h2>Order prepared ✨</h2><p>Your order has been saved on this device and WhatsApp has been opened for confirmation.</p><p>Order number: <b>"+order.id+"</b></p><p>Royal Glow will confirm availability and payment.</p>");
+}
+function showOrders(){
+if(!currentUser)return openModal("account");
+let orders=JSON.parse(localStorage.getItem("rg_orders")||"[]").filter(o=>o.phone===currentUser.phone);
+openContent("<h2>📦 My Orders</h2>"+(orders.length?orders.reverse().map(o=>`<div class="adminbox"><b>${o.id}</b><p>${o.date}</p><p>${o.items.replace(/\n/g,"<br>")}</p><p>Total: <b>${money(o.total)}</b></p><span class="tag">${o.status}</span></div>`).join(""):"<div class='empty'>No orders found on this device.</div>"));
+}
+function bookService(service){
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Royal Glow, I would like to book "+service+" service. Please share availability."),"_blank");
+}
+function adminLogin(){
+openContent(`<h2>🔐 Admin Login</h2><input class="field" id="adminPass" type="password" placeholder="Admin password"><button class="wide" onclick="checkAdmin()">Login</button><p class="small muted">Demo only. Secure admin authentication must be configured on a backend before public launch.</p>`);
+}
+function checkAdmin(){
+if(document.getElementById("adminPass").value!=="RG-CHANGE-THIS")return alert("Incorrect password.");
+adminDashboard();
+}
+function adminDashboard(){
+let orders=JSON.parse(localStorage.getItem("rg_orders")||"[]");
+openContent(`<h2>⚙️ Admin Dashboard</h2><div class="notice">Demo dashboard: data is stored in this browser only.</div><div class="adminbox"><h3>Orders: ${orders.length}</h3><h3>Products: ${products.length}</h3></div><h3>Recent Orders</h3>${orders.length?orders.slice().reverse().map(o=>`<div class="adminbox"><b>${o.id}</b><p>${o.customer} • ${o.phone}</p><p>${o.items.replace(/\n/g,"<br>")}</p><b>${money(o.total)}</b><p>Status: ${o.status}</p></div>`).join(""):"<p>No orders yet.</p>"}<h3>Product Catalogue</h3>${products.map(p=>`<div class="cartline">${p.name} — ${money(p.price)}</div>`).join("")}`);
+}
+document.addEventListener("DOMContentLoaded",()=>{
+renderProducts();
+updateCounts();
+});
 </script>
 </body>
 </html>
