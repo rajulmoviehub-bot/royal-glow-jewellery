@@ -1,417 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal Glow Jewellery | Official Online Store • Ruiru, Kenya</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="https://cloudflare.com">
-  <style>
-    :root {
-      --primary: #f68b1e;       /* Jumia Signature Orange */
-      --primary-dark: #e07b12;
-      --gold: #d4af37;
-      --dark: #282828;
-      --bg: #f1f1f2;
-      --border: #ededed;
-      --muted: #75757a;
-      --white: #ffffff;
-      --green: #2e7d32;
-      --red: #e61601;
-      --blue: #1976d2;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
-    body { background: var(--bg); color: var(--dark); font-size: 14px; }
-    a { text-decoration: none; color: inherit; }
-    button { cursor: pointer; border: none; outline: none; font-family: inherit; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
-
-    /* TOP STRIP */
-    .top-strip { background: #1c1c1c; color: #fff; font-size: 12px; padding: 6px 0; }
-    .top-strip .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .seller-link { color: var(--primary); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-
-    /* STICKY HEADER */
-    header { background: var(--white); box-shadow: 0 2px 6px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 1000; }
-    .header-main { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 16px; }
-    .logo { font-size: 23px; font-weight: 900; display: flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
-    .logo i { color: var(--primary); }
-    .logo small { display: block; font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0.8px; }
-
-    .search-wrap { flex: 1; display: flex; gap: 8px; max-width: 560px; }
-    .search-box { flex: 1; display: flex; align-items: center; border: 1px solid #c7c7cd; border-radius: 4px; padding: 0 12px; background: #fff; }
-    .search-box i { color: var(--muted); margin-right: 10px; }
-    .search-box input { width: 100%; border: none; outline: none; padding: 10px 0; font-size: 14px; }
-    .btn-search { background: var(--primary); color: #fff; font-weight: 700; padding: 0 20px; border-radius: 4px; text-transform: uppercase; font-size: 13px; }
-    .btn-search:hover { background: var(--primary-dark); }
-
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .nav-btn { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 4px; font-weight: 500; cursor: pointer; transition: 0.15s; }
-    .nav-btn:hover { color: var(--primary); background: #fff6ec; }
-    .nav-btn i.icon-lg { font-size: 20px; }
-    .cart-count { position: absolute; top: 2px; left: 21px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 50%; }
-
-    /* ACCOUNT DROPDOWN */
-    .dropdown { position: absolute; top: 115%; right: 0; width: 235px; background: #fff; border-radius: 4px; box-shadow: 0 5px 20px rgba(0,0,0,0.16); padding: 12px 0; display: none; z-index: 1200; }
-    .dropdown.show { display: block; }
-    .drop-top { padding: 0 14px 12px; border-bottom: 1px solid var(--border); }
-    .btn-orange-full { width: 100%; background: var(--primary); color: #fff; padding: 10px; border-radius: 4px; font-weight: 700; text-transform: uppercase; font-size: 13px; }
-    .btn-orange-full:hover { background: var(--primary-dark); }
-    .drop-links { list-style: none; padding-top: 6px; }
-    .drop-links li { padding: 10px 16px; display: flex; align-items: center; gap: 12px; font-size: 13px; cursor: pointer; }
-    .drop-links li:hover { background: #f5f5f5; font-weight: 500; }
-    .drop-links li i { width: 16px; color: var(--muted); }
-
-    /* HERO GRID */
-    .hero-grid { display: grid; grid-template-columns: 220px 1fr 230px; gap: 14px; margin-top: 14px; }
-    .panel { background: #fff; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .cat-menu { list-style: none; padding: 6px 0; }
-    .cat-menu li { padding: 9px 14px; font-size: 13px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .cat-menu li:hover, .cat-menu li.active { color: var(--primary); background: #fff7ef; font-weight: 500; }
-    .cat-menu li i { width: 18px; text-align: center; color: var(--muted); }
-
-    .hero-banner {
-      background: linear-gradient(125deg, #1b1109 0%, #5a3818 55%, #d4af37 100%);
-      border-radius: 4px; color: #fff; padding: 34px 28px; display: flex; flex-direction: column; justify-content: center;
-    }
-    .tag-pill { background: var(--primary); width: fit-content; padding: 4px 10px; border-radius: 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
-    .hero-banner h1 { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
-    .hero-banner p { font-size: 14px; color: #f0f0f0; max-width: 440px; margin-bottom: 18px; }
-    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-chat-hero { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
-
-    .right-col { display: flex; flex-direction: column; gap: 14px; }
-    .trust-box { padding: 14px; }
-    .trust-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; }
-    .trust-row:last-child { margin-bottom: 0; }
-    .trust-icon { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--primary); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .trust-row strong { display: block; font-size: 12px; }
-    .trust-row span { font-size: 11px; color: var(--muted); }
-
-    .delivery-box { background: #fff8f0; border: 1px solid #ffe0bd; padding: 14px; border-radius: 4px; font-size: 12px; }
-    .delivery-box h4 { color: var(--primary-dark); margin-bottom: 8px; }
-    .del-line { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #ebd2b5; }
-    .del-line:last-child { border: none; }
-
-    /* CATALOG & FLASH SALES */
-    .catalog-section { margin-top: 18px; }
-    .flash-bar { background: var(--red); color: #fff; padding: 11px 16px; border-radius: 4px 4px 0 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .flash-bar h2 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
-    .timer span { background: rgba(0,0,0,0.28); padding: 3px 6px; border-radius: 3px; font-weight: 700; }
-
-    .toolbar { background: #fff; padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill { padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd; font-size: 12px; background: #fff; }
-    .pill.active, .pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .sort-box { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }
-
-    .grid-products { background: #fff; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; border-radius: 0 0 4px 4px; }
-    .p-card { border: 1px solid transparent; border-radius: 4px; padding: 10px; position: relative; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
-    .p-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.12); transform: translateY(-2px); }
-    .disc-tag { position: absolute; top: 10px; right: 10px; background: #fef3e9; color: var(--primary); font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 3px; z-index: 2; }
-    .wish-btn { position: absolute; top: 10px; left: 10px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.9); color: var(--muted); display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.15); z-index: 2; }
-    .wish-btn.saved { color: var(--red); }
-    .p-img { width: 100%; height: 170px; object-fit: cover; border-radius: 4px; background: #f8f8f8; margin-bottom: 8px; cursor: pointer; }
-    .p-cat { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .p-title { font-size: 13px; margin: 4px 0; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .p-title:hover { color: var(--primary); }
-    .p-rating { font-size: 11px; color: #f6b01e; margin-bottom: 4px; }
-    .p-rating span { color: var(--muted); }
-    .p-price { font-size: 16px; font-weight: 700; }
-    .p-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
-    .stock-wrap { margin: 6px 0 10px; }
-    .stock-lbl { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-    .bar-bg { height: 5px; background: #eee; border-radius: 3px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--primary); }
-    .btn-cart { width: 100%; background: var(--primary); color: #fff; padding: 9px; border-radius: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-    .btn-cart:hover { background: var(--primary-dark); }
-    .btn-cart.out { background: #333; }
-
-    /* SERVICES */
-    .services-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 18px; }
-    .var(--primary); }
-.f-group { margin-bottom: 13px; }
-.f-group label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; }
-.f-group input, .f-group select, .f-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #c7c7cd; border-radius: 4px; font-size: 14px; }
-.alert-box { padding: 9px; border-radius: 4px; font-size: 12px; margin-bottom: 12px; display: none; }
-.alert-box.err { display: block; background: #fdecea; color: var(--red); }
-.alert-box.ok { display: block; background: #e8f5e9; color: var(--green); }
-.pay-option { border: 1px solid #ddd; border-radius: 4px; padding: 10px 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-/* CART DRAWER */
-.drawer { position: fixed; top: 0; right: -410px; width: 100%; max-width: 390px; height: 100vh; background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,0.2); z-index: 2100; display: flex; flex-direction: column; transition: 0.3s; }
-.drawer.open { right: 0; }
-.drawer-head { background: var(--dark); color: #fff; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
-.drawer-body { flex: 1; overflow-y: auto; padding: 15px; }
-.c-item { display: flex; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
-.c-item img { width: 55px; height: 55px; object-fit: cover; border-radius: 4px; }
-.qty-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-.q-btn { width: 24px; height: 24px; background: var(--primary); color: #fff; border-radius: 3px; font-weight: 700; }
-.drawer-foot { padding: 15px; border-top: 1px solid var(--border); background: #fafafa; }
-/* IN-APP LIVE CHAT BOT */
-.chat-launcher {
-position: fixed; bottom: 20px; right: 20px;
-background: var(--primary); color: #fff;
-padding: 12px 18px; border-radius: 30px;
-font-weight: 700; font-size: 14px;
-box-shadow: 0 5px 18px rgba(246,139,30,0.45);
-display: flex; align-items: center; gap: 8px;
-z-index: 1800;
-}
-.chat-window {
-position: fixed; bottom: 80px; right: 20px;
-width: 350px; max-width: calc(100vw - 24px);
-height: 470px; background: #fff;
-border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-display: none; flex-direction: column; overflow: hidden; z-index: 1900;
-}
-.chat-window.open { display: flex; }
-.chat-header { background: var(--dark); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
-.bot-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-.chat-messages { flex: 1; padding: 14px; overflow-y: auto; background: #f6f6f7; display: flex; flex-direction: column; gap: 10px; }
-.msg { max-width: 82%; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.4; }
-.msg.bot { background: #fff; color: var(--dark); align-self: flex-start; border: 1px solid #e5e5e5; }
-.msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
-.quick-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #fff; border-top: 1px solid #eee; }
-.chip { background: #fff5eb; border: 1px solid #ffd5a8; color: var(--primary-dark); font-size: 11px; padding: 5px 9px; border-radius: 14px; font-weight: 500; }
-.chip:hover { background: var(--primary); color: #fff; }
-.chat-input-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Glow Jewellery • Ruiru Town, Kenya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff7fb;color:#222}
+header{background:#111;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{color:#ffcc00;font-size:20px}
+header button{background:#ffcc00;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;margin-left:5px}
+.hero{background:linear-gradient(135deg,#ff007a,#ffcc00);color:#fff;text-align:center;padding:35px 15px}
+.hero h1{font-size:32px}
+.hero p{margin:10px 0}
+.btn{background:#fff;color:#ff007a;padding:12px 20px;border-radius:25px;display:inline-block;text-decoration:none;font-weight:bold;margin-top:10px}
+.bar{background:#111;color:#fff;text-align:center;padding:10px;font-size:13px}
+.section{padding:20px 15px;max-width:1000px;margin:auto}
+h2{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fff;text-align:center;padding-bottom:10px}
+.card img{width:100%;height:150px;object-fit:cover;background:#ffeef5}
+.card h3{font-size:15px;margin:8px 5px}
+.price{color:#ff007a;font-weight:bold}
+.card button{background:#111;color:#fff;border:none;padding:8px 15px;border-radius:20px;cursor:pointer;margin-top:5px}
+.cat{display:flex;gap:8px;overflow:auto;padding-bottom:10px}
+.cat span{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.cat span.active{background:#111;color:#fff}
+.service{background:#fff;border-radius:12px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+footer{background:#111;color:#ccc;padding:25px 15px;text-align:center;font-size:13px}
+footer a{color:#ffcc00;text-decoration:none}
+/* Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;justify-content:center;align-items:center}
+.modal.active{display:flex}
+.box{background:#fff;width:92%;max-width:380px;padding:22px;border-radius:16px}
+.box h2{text-align:center}
+.box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.box button{width:100%;padding:12px;background:#ff007a;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
+.link{color:#ff007a;text-align:center;display:block;margin-top:10px;cursor:pointer;font-size:13px}
+.close{float:right;cursor:pointer;font-size:20px}
+#userName{color:#ffcc00}
+</style>
 </head>
 <body>
 
-  <!-- TOP STRIP -->
-  <div class="top-strip">
-    <div class="container">
-      <span class="seller-link" onclick="handleAdminNavClick()"><i class="fas fa-store"></i> Royal Glow Seller / Admin Center</span>
-      <div>
-        <span>Ruiru Town, Kenya • Support Desk: <strong>0104125655</strong></span>
-        <span style="margin-left:14px; cursor:pointer; color:var(--primary);" onclick="document.getElementById('policyModal').classList.add('open')">
-          <i class="fas fa-undo-alt"></i> Return & Refund Policy
-        </span>
-      </div>
-    </div>
+<header>
+  <div>✨ <b>ROYAL GLOW</b> • RUIRU</div>
+  <div>
+    <span id="userName"></span>
+    <button onclick="openModal('login')">Login</button>
+    <button onclick="openModal('register')">Register</button>
   </div>
+</header>
 
-  <!-- HEADER -->
-  <header>
-    <div class="container header-main">
-      <div class="logo" onclick="showStoreFront()">
-        <div>
-          ROYAL GLOW <i class="fas fa-star"></i>
-          <small>RUIRU • KENYA</small>
-        </div>
-      </div>
+<div class="hero">
+  <h1>ROYAL GLOW ✨</h1>
+  <p>Beauty • Style • Family Shopping in Ruiru</p>
+  <p><b>New Fashion Jewellery From KSh 200</b></p>
+  <a class="btn" href="https://wa.me/254758975309?text=Hi%20Royal%20Glow,%20nataka%20ku-order">Order on WhatsApp</a>
+  <p style="font-size:13px;margin-top:10px">📞 0104125655 | 💬 0758975309</p>
+</div>
 
-      <div class="search-wrap">
-        <div class="search-box">
-          <i class="fas fa-search"></i>
-          <input type="text" id="searchInput" placeholder="Search jewellery, perfumes, watches, kids items..." onkeyup="filterProducts()">
-        </div>
-        <button class="btn-search" onclick="showStoreFront(); filterProducts();">Search</button>
-      </div>
+<div class="bar">🚚 Ruiru Delivery KSh 50 • Juja KSh 100 • Pickup FREE | 🔥 LIMITED-TIME OFFERS</div>
 
-      <div class="nav-actions">
-        <div class="nav-btn" id="accNavBtn" onclick="toggleDrop()">
-          <i class="far fa-user icon-lg"></i>
-          <span id="navGreeting">Account</span>
-          <i class="fas fa-chevron-down" style="font-size:11px;"></i>
+<div class="section">
+  <h2>🔥 This Week's Hot Deals</h2>
+  <div class="grid">
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Earrings"><h3>Elegant Earrings</h3><div class="price">KSh 200</div><button onclick="order('Elegant Earrings')">Order / Enquire</button></div>
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Necklace"><h3>Gold-tone Necklace</h3><div class="price">KSh 200</div><button onclick="order('Gold-tone Necklace')">Order / Enquire</button></div>
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Bracelet"><h3>Bracelet Collection</h3><div class="price">KSh 200</div><button onclick="order('Bracelet Collection')">Order / Enquire</button></div>
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Ring"><h3>Classic Rings</h3><div class="price">KSh 200</div><button onclick="order('Classic Rings')">Order / Enquire</button></div>
+  </div>
+</div>
 
-          <div class="dropdown" id="accDropdown" onclick="event.stopPropagation()">
-            <div class="drop-top" id="dropGuestHeader">
-              <button class="btn-orange-full" onclick="openAuth('login')">Sign In</button>
-            </div>
-            <ul class="drop-links" id="dropCustomerLinks">
-              <li onclick="openDashboard('overview')"><i class="far fa-user"></i> My Account</li>
-              <li onclick="openDashboard('orders')"><i class="fas fa-box"></i> Orders & Returns</li>
-              <li onclick="openDashboard('bookings')"><i class="far fa-calendar-check"></i> Service Bookings</li>
-              <li onclick="openDashboard('wishlist')"><i class="far fa-heart"></i> Saved Items</li>
-              <li onclick="openDashboard('address')"><i class="fas fa-map-marker-alt"></i> Address Book</li>
-            </ul>
-            <ul class="drop-links" id="dropAdminLinks" style="display:none;">
-              <li onclick="openAdminPanel('dashboard')" style="color:var(--primary-dark); font-weight:700;"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</li>
-              <li onclick="openAdminPanel('products')"><i class="fas fa-boxes"></i> Manage Products</li>
-              <li onclick="openAdminPanel('orders')"><i class="fas fa-shipping-fast"></i> Manage Orders</li>
-              <li onclick="openAdminPanel('returns')"><i class="fas fa-undo-alt"></i> Returns & Refunds</li>
-              <li onclick="openAdminPanel('bookings')"><i class="fas fa-calendar-alt"></i> Studio Bookings</li>
-            </ul>
-            <ul class="drop-links" id="dropLogoutBtn" style="display:none; border-top:1px solid var(--border); margin-top:4px;">
-              <li onclick="logoutUser()" style="color:var(--red); font-weight:700;"><i class="fas fa-sign-out-alt" style="color:var(--red);"></i> Logout</li>
-            </ul>
-          </div>
-        </div>
+<div class="section">
+  <h2>🛍️ Shop Our Collection</h2>
+  <div class="cat">
+    <span class="active">All</span><span>Jewellery</span><span>Perfumes</span><span>Fashion</span><span>Kids Store</span>
+  </div>
+  <div class="grid">
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Perfume"><h3>Ladies Perfume</h3><div class="price">Contact for price</div><button onclick="order('Ladies Perfume')">Enquire</button></div>
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Handbag"><h3>Fashion Handbag</h3><div class="price">Contact for price</div><button onclick="order('Fashion Handbag')">Enquire</button></div>
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Kids"><h3>Kids Clothing</h3><div class="price">Contact for price</div><button onclick="order('Kids Clothing')">Enquire</button></div>
+    <div class="card"><img src="https://via.placeholder.com/400x300?text=Toys"><h3>Toys & Games</h3><div class="price">Contact for price</div><button onclick="order('Toys & Games')">Enquire</button></div>
+  </div>
+</div>
 
-        <div class="nav-btn" onclick="toggleChat(true)">
-          <i class="fas fa-robot icon-lg" style="color:var(--primary);"></i>
-          <span>Live Bot</span>
-        </div>
+<div class="section">
+  <h2>✨ Beauty & Services</h2>
+  <div class="service"><div><b>🎯 Piercing Services</b><br><small>Safe & Quick</small></div><b>KSh 150</b></div>
+  <div class="service"><div><b>🎨 Tattoo Services</b><br><small>From small to big designs • Door-to-door available</small></div><b>From KSh 999</b></div>
+  <a class="btn" style="background:#111;color:#fff" href="https://wa.me/254758975309?text=Hi,%20nataka%20kubook%20service">Book Service on WhatsApp</a>
+</div>
 
-        <div class="nav-btn" onclick="toggleCart()">
-          <i class="fas fa-shopping-cart icon-lg"></i>
-          <span class="cart-count" id="cartBadge">0</span>
-          <span>Cart</span>
-        </div>
-      </div>
-    </div>
-  </header>
+<div class="section">
+  <h2>🚚 Delivery Information</h2>
+  <p>Ruiru - <b>KSh 50</b> | Juja - <b>KSh 100</b> | Other Areas - <b>KSh 100</b> | Pickup - <b>FREE</b></p>
+  <p style="font-size:13px;margin-top:8px">Confirm your exact location before ordering.</p>
+</div>
 
-  <!-- STOREFRONT VIEW -->
-  <main id="storeFrontView">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="panel side-cats">
-          <ul class="cat-menu">
-            <li class="active" onclick="setCategory('All', this)"><i class="fas fa-th-large"></i> All Products</li>
-            <li onclick="setCategory('Jewellery', this)"><i class="fas fa-gem"></i> Jewellery</li>
-            <li onclick="setCategory('Perfumes', this)"><i class="fas fa-spray-can"></i> Perfumes</li>
-            <li onclick="setCategory('Fashion', this)"><i class="fas fa-tshirt"></i> Fashion & Watches</li>
-            <li onclick="setCategory('Accessories', this)"><i class="fas fa-glasses"></i> Accessories</li>
-            <li onclick="setCategory('Kids Store', this)"><i class="fas fa-baby"></i> Kids Store</li>
-            <li onclick="document.getElementById('servicesBox').scrollIntoView({behavior:'smooth'})"><i class="fas fa-magic"></i> Piercing & Tattoos</li>
-            <li onclick="document.getElementById('policyModal').classList.add('open')"><i class="fas fa-undo-alt"></i> Return & Refund Rules</li>
-          </ul>
-        </div>
+<footer>
+  <b style="color:#fff">ROYAL GLOW JEWELLERY</b><br>
+  Ruiru Town, Kenya | WhatsApp: 0758975309 | Call: 0104125655<br><br>
+  © 2026 Royal Glow Jewellery. All rights reserved.
+</footer>
 
-        <div class="hero-banner">
-          <span class="tag-pill">🔥 Limited-Time Royal Glow Offers</span>
-          <h1>JEWELLERY THAT SHINES!</h1>
-          <p>Shop authentic jewellery, luxury perfumes, fashion & family essentials in Ruiru Town. Checkout directly inside the app with M-Pesa or Pay on Delivery.</p>
-          <div class="hero-cta">
-            <button class="btn-search" style="padding:12px 22px;" onclick="document.getElementById('shopBox').scrollIntoView({behavior:'smooth'})">Shop Collection</button>
-            <button class="btn-chat-hero" onclick="toggleChat(true)"><i class="fas fa-robot"></i> Ask Royal Glow Bot</button>
-          </div>
-        </div>
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal"><div class="box">
+  <span class="close" onclick="closeModal()">×</span>
+  <h2>Welcome Back ✨</h2>
+  <input id="loginPhone" placeholder="Phone Number e.g 0758975309">
+  <input id="loginPass" type="password" placeholder="Password">
+  <button onclick="doLogin()">Login</button>
+  <span class="link" onclick="openModal('register')">Don't have account? Register here</span>
+  <span class="link">Forgot password?</span>
+</div></div>
 
-        <div class="right-col">
-          <div class="panel trust-box">
-            <div class="trust-row" onclick="toggleChat(true)">
-              <div class="trust-icon"><i class="fas fa-robot"></i></div>
-              <div><strong>24/7 IN-APP BOT</strong><span>Instant replies & tracking</span></div>
-            </div>
-            <div class="trust-row" onclick="document.getElementById('policyModal').classList.add('open')">
-              <div class="trust-icon"><i class="fas fa-undo-alt"></i></div>
-              <div><strong>7-DAY RETURNS</strong><span>Eligible items & M-Pesa refunds</span></div>
-            </div>
-            <div class="trust-row">
-              <div class="trust-icon"><i class="fas fa-store"></i></div>
-              <div><strong>RUIRU PICKUP</strong><span>Free Store Pickup</span></div>
-            </div>
-          </div>
+<!-- REGISTER MODAL -->
+<div id="registerModal" class="modal"><div class="box">
+  <span class="close" onclick="closeModal()">×</span>
+  <h2>Create Account ✨</h2>
+  <input id="regName" placeholder="Full Name">
+  <input id="regPhone" placeholder="Phone Number / WhatsApp">
+  <input id="regEmail" placeholder="Email Address">
+  <input id="regPass" type="password" placeholder="Create Password">
+  <label style="font-size:12px"><input type="checkbox" id="agree" style="width:auto"> I agree to Terms & Privacy Notice</label>
+  <button onclick="doRegister()">Create Account</button>
+  <span class="link" onclick="openModal('login')">Already have account? Login</span>
+</div></div>
 
-          <div class="delivery-box">
-            <h4><i class="fas fa-truck"></i> Delivery Information</h4>
-            <div class="del-line"><span>Ruiru Town</span><strong>KSh 50</strong></div>
-            <div class="del-line"><span>Juja</span><strong>KSh 100</strong></div>
-            <div class="del-line"><span>Other Areas</span><strong>KSh 100</strong></div>
-            <div class="del-line"><span>Store Pickup</span><strong style="color:var(--green);">FREE</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FLASH SALES & CATALOG -->
-      <section class="catalog-section" id="shopBox">
-        <div class="flash-bar">
-          <h2><i class="fas fa-bolt" style="color:#ffeb3b;"></i> Flash Sales | Live Deals</h2>
-          <div class="timer">Time Left: <span id="tH">23</span>h : <span id="tM">59</span>m : <span id="tS">59</span>s</div>
-        </div>
-
-        <div class="toolbar">
-          <div class="pills">
-            <button class="pill active" onclick="setCategory('All', this)">All Products</button>
-            <button class="pill" onclick="setCategory('Jewellery', this)">Jewellery</button>
-            <button class="pill" onclick="setCategory('Perfumes', this)">Perfumes</button>
-            <button class="pill" onclick="setCategory('Fashion', this)">Fashion</button>
-            <button class="pill" onclick="setCategory('Accessories', this)">Accessories</button>
-            <button class="pill" onclick="setCategory('Kids Store', this)">Kids Store</button>
-          </div>
-          <select class="sort-box" id="sortSelect" onchange="filterProducts()">
-            <option value="default">Sort by: Popularity</option>
-            <option value="low">Price: Low to High</option>
-            <option value="high">Price: High to Low</option>
-          </select>
-        </div>
-
-        <div class="grid-products" id="productsGrid"></div>
-      </section>
-
-      <!-- STUDIO SERVICES -->
-      <section class="services-row" id="servicesBox">
-        <div class="srv-card">
-          <div>
-            <h3>✨ Piercing Services</h3>
-            <p style="font-size:13px; color:var(--muted); margin:4px 0;">Clean, sterile & professional ear/nose piercing in Ruiru Town.</p>
-            <strong style="color:var(--primary-dark); font-size:15px;">Price: KSh 150</strong>
-          </div>
-          <button class="btn-search" style="padding:10px 16px;" onclick="openBookingModal('Piercing Service (KSh 150)')">Book Now</button>
-        </div>
-
-        <div class="srv-card">
-          <div>
-            <h3>🎨 Tattoo Services</h3>
-            <p style="font-size:13px; color:var(--muted); margin:4px 0;">Custom tattoo art with sterile equipment. Price depends on design & placement.</p>
-            <strong style="color:var(--primary-dark); font-size:15px;">Starting from KSh 999</strong>
-          </div>
-          <button class="btn-search" style="padding:10px 16px;" onclick="openBookingModal('Tattoo Session (From KSh 999)')">Book Session</button>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- CUSTOMER ACCOUNT PORTAL -->
-  <section id="accountPage">
-    <div class="container">
-      <div style="margin-bottom:12px;">
-        <button onclick="showStoreFront()" style="background:none; color:var(--primary-dark); font-weight:700;"><i class="fas fa-arrow-left"></i> Back to Shop</button>
-      </div>
-      <div class="acc-layout">
-        <aside class="acc-sidebar">
-          <ul class="acc-nav">
-              { display: flex; border-top: 1px solid #ddd; padding: 8px; background: #fff; gap: 6px; }
-.chat-input-bar input { flex: 1; border: 1px solid #ddd; border-radius: 20px; padding: 8px 14px; font-size: 13px; outline: none; }
-.chat-send { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; }
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #2e7d32; color: #fff; padding: 11px 22px; border-radius: 4px; font-size: 13px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: none; z-index: 3000; }
-footer { background: #282828; color: #ccc; margin-top: 40px; padding: 34px 0 18px; font-size: 13px; }
-.f-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #3f3f3f; }
-footer h4 { color: #fff; margin-bottom: 10px; font-size: 13px; }
-footer ul { list-style: none; }
-footer li { margin-bottom: 7px; }
-@media (max-width: 900px) {
-.hero-grid, .acc-layout { grid-template-columns: 1fr; }
-.panel.side-cats { display: none; }
-.header-main { flex-wrap: wrap; }
-.search-wrap { order: 3; max-width: 100%; width: 100%; }
+<script>
+function openModal(type){
+  document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active'));
+  if(type=='login') document.getElementById('loginModal').classList.add('active');
+  else document.getElementById('registerModal').classList.add('active');
 }
-• 
-My Royal Glow Account
-• 
- Orders & Returns
-• 
- Service Bookings
-• 
- Saved Items
-• 
- Address Book
-• 
- Logout
- View Live Storefront
- Admin: rajulmoviehub@gmail.com
-
-
-•  Seller Dashboard
-•  Products & Stock
-•  Customer Orders
-•  Returns & Refunds
-•  Bookings & Alerts
-•  Admin Logout
-ROYAL GLOW JEWELLERY
-Your family shopping destination in Ruiru, Kenya. Everything handled seamlessly inside our app.
-CUSTOMER CARE
-• My Account
-• Track Orders & Returns
-• Return & Refund Policy
-• Chat with Support Bot
-• Admin Seller Portal
-STORE LOCATION
-•  Ruiru Town, Kenya
-•  Support Line: 0104125655
-© 2026 Royal Glow Jewellery. All rights reserved.
-    
+function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active')); }
+function doRegister(){
+  let name=document.getElementById('regName').value;
+  let phone=document.getElementById('regPhone').value;
+  let pass=document.getElementById('regPass').value;
+  if(!name||!phone||!pass) return alert('Jaza Name, Phone na Password');
+  if(!document.getElementById('agree').checked) return alert('Tick Terms kwanza');
+  localStorage.setItem('rg_user', JSON.stringify({name,phone,pass}));
+  alert('Karibu '+name+'! Account imeundwa. Sasa login.');
+  openModal('login');
+}
+function doLogin(){
+  let phone=document.getElementById('loginPhone').value;
+  let pass=document.getElementById('loginPass').value;
+  let user=JSON.parse(localStorage.getItem('rg_user')||'null');
+  if(user && user.phone==phone && user.pass==pass){
+    document.getElementById('userName').innerText='Hi, '+user.name.split(' ')[0]+' 👋';
+    closeModal(); alert('Welcome back '+user.name);
+  } else { alert('Phone ama Password si sahihi. Register kwanza kama huna account.'); }
+}
+function order(product){
+  window.open('https://wa.me/254758975309?text='+encodeURIComponent('Hi Royal Glow, nataka '+product+' ya KSh 200'),'_blank');
+}
+</script>
+</body>
+</html>
