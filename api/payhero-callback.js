@@ -48,7 +48,7 @@ export default async function handler(req, res) {
 
     const SUPABASE_URL = "https://xftlygsljcpuzypaxjdq.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN";
-    const updateRes = await fetch(SUPABASE_URL + "/rest/v1/rpc/confirm_payhero_payment", {
+    const updateRes = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + (domainMatch ? "confirm_payhero_domain_payment" : "confirm_payhero_payment"), {
       method: "POST",
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -56,7 +56,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         p_secret: callbackSecret,
-        p_order_id: match[1],
+        p_order_id: (domainMatch || match)[1],
         p_reference: reference,
         p_external_reference: externalReference,
         p_amount: amount,
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
       })
     });
     if (!updateRes.ok) return res.status(409).json({ error: "Verified payment could not be matched to the order" });
-    return res.status(200).json({ received: true, paid: true });
+    return res.status(200).json({ received: true, paid: true, kind: domainMatch ? "domain" : "website" });
   } catch (error) {
     return res.status(500).json({ error: "Callback processing failed" });
   }
