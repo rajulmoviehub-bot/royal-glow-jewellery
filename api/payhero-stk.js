@@ -17,10 +17,10 @@ export default async function handler(req, res) {
 
     const { order_id, phone } = req.body || {};
     if (!order_id || typeof order_id !== "string") return res.status(400).json({ error: "Missing order reference." });
-    const digits = String(phone || "").replace(/[\\s()+-]/g, "");
+    const digits = String(phone || "").replace(/[\s()+-]/g, "");
     let normalizedPhone = digits;
-    if (/^0[17]\\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
-    if (!/^254[17]\\d{8}$/.test(normalizedPhone)) return res.status(400).json({ error: "Enter a valid Kenyan M-Pesa number, e.g. 0712345678." });
+    if (/^0[17]\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
+    if (!/^254[17]\d{8}$/.test(normalizedPhone)) return res.status(400).json({ error: "Enter a valid Kenyan M-Pesa number, e.g. 0712345678." });
 
     const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,quoted_amount,payment_status,customer_name,phone,payhero_reference";
     const orderRes = await fetch(orderUrl, { headers: { ...jsonHeaders, Authorization: "Bearer " + accessToken } });
