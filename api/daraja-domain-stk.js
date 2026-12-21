@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   const passkey = process.env.DARAJA_PASSKEY || "";
   const businessShortCode = process.env.DARAJA_BUSINESS_SHORT_CODE || "";
   const tillNumber = process.env.DARAJA_TILL_NUMBER || "";
-  const callbackSecret = process.env.DARAJA_CALLBACK_SECRET || process.env.PAYHERO_CALLBACK_SECRET || "";
+  const callbackSecret = process.env.PAYHERO_CALLBACK_SECRET || "";
   if (!consumerKey || !consumerSecret || !passkey || !businessShortCode || !tillNumber || !callbackSecret) {
     return res.status(503).json({ error: "Safaricom Daraja production credentials are not fully configured yet." });
   }
