@@ -50,7 +50,7 @@ export default async function handler(req, res) {
 
     const functionName = isDomain ? "confirm_payhero_domain_payment" : "confirm_payhero_payment";
     const body = isDomain
-      ? { p_secret: secret, p_order_id: order.id, p_reference: checkoutId, p_external_reference: checkoutId, p_amount: amount }
+      ? { p_secret: secret, p_order_id: order.id, p_reference: checkoutId, p_external_reference: checkoutId, p_amount: amount, p_mpesa_reference: receipt }
       : { p_secret: secret, p_order_id: order.id, p_reference: checkoutId, p_external_reference: checkoutId, p_amount: amount, p_mpesa_reference: receipt };
     const confirm = await fetch(supabaseUrl + "/rest/v1/rpc/" + functionName, { method: "POST", headers, body: JSON.stringify(body) });
     if (!confirm.ok) return res.status(409).json({ error: "Safaricom payment could not be attached to the order." });
