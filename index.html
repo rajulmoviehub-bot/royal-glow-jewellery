@@ -264,7 +264,7 @@ byId('customerOrders').addEventListener('click',async e=>{
  const id=e.target.dataset.send;if(!id)return;
  const box=byId('customerOrders').querySelector('[data-feedback="'+id+'"]');
  if(!box.value.trim())return;
- const r=await sb.from('order_messages').insert({order_id:id,user_id:user.id,message:box.value.trim(),message_type:'customer'});
+ const isAdmin=user?.app_metadata?.role==='admin';const r=await sb.from('order_messages').insert({order_id:id,user_id:user.id,message:box.value.trim(),message_type:isAdmin?'admin':'customer'});
  alert(r.error?r.error.message:'Feedback sent.');
  if(!r.error)box.value='';
 });
