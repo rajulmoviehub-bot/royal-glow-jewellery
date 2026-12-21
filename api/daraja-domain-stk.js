@@ -23,9 +23,9 @@ export default async function handler(req, res) {
     const user = await ur.json();
     const { order_id, phone } = req.body || {};
     if (!order_id) return res.status(400).json({ error: "Missing order reference." });
-    let digits = String(phone || "").replace(/[\\s()+-]/g, "");
-    if (/^0[17]\\d{8}$/.test(digits)) digits = "254" + digits.slice(1);
-    if (!/^254[17]\\d{8}$/.test(digits)) return res.status(400).json({ error: "Enter a valid Kenyan M-PESA number." });
+    let digits = String(phone || "").replace(/[\s()+-]/g, "");
+    if (/^0[17]\d{8}$/.test(digits)) digits = "254" + digits.slice(1);
+    if (!/^254[17]\d{8}$/.test(digits)) return res.status(400).json({ error: "Enter a valid Kenyan M-PESA number." });
 
     const or = await fetch(url + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,domain_quoted_amount,domain_payment_status,customer_name", { headers });
     if (!or.ok) return res.status(400).json({ error: "Could not verify domain order." });
