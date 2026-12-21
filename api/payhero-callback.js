@@ -6,7 +6,20 @@ export default async function handler(req, res) {
   try {
     const body = req.body || {};
     const details = body.response || {};
-    if (body.status !== true) return res.status(200).json({ received: true, paid: false });
+    if (body.status !== true) {
+      const failedExternal = String(details.User_Reference || "");
+      const failedMatch = failedExternal.match(/^RWD:([0-9a-f-]{36}):\\d+$/i);
+      if (!failedMatch) return res.status(200).json({ received: true, paid: false });
+      const SUPABASE_URL = "https://xftlygsljcpuzypaxjdq.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN";
+      const failedRes = await fetch(SUPABASE_URL + "/rest/v1/rpc/fail_payhero_payment", {
+        method: "POST",
+        headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_secret: callbackSecret, p_order_id: failedMatch[1], p_external_reference: failedExternal })
+      });
+      if (!failedRes.ok) return res.status(409).json({ error: "Could not mark failed payment" });
+      return res.status(200).json({ received: true, paid: false });
+    }
 
     const reference = String(details.Transaction_Reference || "");
     const externalReference = String(details.User_Reference || "");
