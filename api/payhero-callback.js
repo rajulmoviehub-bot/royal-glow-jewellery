@@ -4,7 +4,7 @@ export default async function handler(req,res){
  if(!secret||req.query.key!==secret)return res.status(401).json({error:"Unauthorized callback"});
  try{
   const body=req.body||{},d=body.response||{},external=String(d.User_Reference||"");
-  const dm=external.match(/^RWD-DOMAIN:([0-9a-f-]{36}):\\d+$/i),wm=external.match(/^RWD:([0-9a-f-]{36}):\\d+$/i);
+  const dm=external.match(/^RWD-DOMAIN:([0-9a-f-]{36}):\d+$/i),wm=external.match(/^RWD:([0-9a-f-]{36}):\d+$/i);
   const url="https://xftlygsljcpuzypaxjdq.supabase.co",key="sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN";
   if(body.status!==true){
    if(!dm&&!wm)return res.status(200).json({received:true,paid:false});
