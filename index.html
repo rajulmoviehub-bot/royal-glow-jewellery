@@ -235,7 +235,7 @@ async function loadMine(){
  }).join(''):'<p class="muted">No orders submitted yet.</p>';
 }
 byId('customerOrders').addEventListener('click',async e=>{
- const domainId=e.target.dataset.payDomain;
+ const clicked=e.target.closest('button');if(!clicked)return;\n const domainId=clicked.dataset.payDomain;
  if(domainId){
   const phone=byId('customerOrders').querySelector('[data-domain-phone="'+domainId+'"]')?.value.trim();
   const sessionResult=await sb.auth.getSession(),accessToken=sessionResult.data.session?.access_token;
@@ -248,7 +248,7 @@ byId('customerOrders').addEventListener('click',async e=>{
   }catch(error){alert(error.message||'Could not start domain payment.');button.disabled=false;button.textContent='Pay domain separately';}
   return;
  }
- const payId=e.target.dataset.payOrder;
+ const payId=clicked.dataset.payOrder;
  if(payId){
   const phone=byId('customerOrders').querySelector('[data-pay-phone="'+payId+'"]')?.value.trim();
   const sessionResult=await sb.auth.getSession(),accessToken=sessionResult.data.session?.access_token;
@@ -263,7 +263,7 @@ byId('customerOrders').addEventListener('click',async e=>{
   }catch(error){alert(error.message||'Could not start payment.');button.disabled=false;button.textContent='Pay full amount with M-Pesa';}
   return;
  }
- const id=e.target.dataset.send;if(!id)return;
+ const id=clicked.dataset.send;if(!id)return;
  const box=byId('customerOrders').querySelector('[data-feedback="'+id+'"]');
  if(!box.value.trim())return;
  const isAdmin=user?.app_metadata?.role==='admin';const r=await sb.from('order_messages').insert({order_id:id,user_id:user.id,message:box.value.trim(),message_type:isAdmin?'admin':'customer'});
