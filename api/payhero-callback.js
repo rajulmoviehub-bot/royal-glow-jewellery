@@ -12,7 +12,7 @@ export default async function handler(req, res) {
     const externalReference = String(details.User_Reference || "");
     const receipt = String(details.MPESA_Reference || "");
     const amount = Number(details.Amount);
-    const match = externalReference.match(/^RWD:([0-9a-f-]{36}):\\d+$/i);
+    const match = externalReference.match(/^RWD:([0-9a-f-]{36}):\d+$/i);
     if (!reference || !match || !Number.isSafeInteger(amount) || amount < 1) {
       return res.status(400).json({ error: "Invalid payment callback data" });
     }
