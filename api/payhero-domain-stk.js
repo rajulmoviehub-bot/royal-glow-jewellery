@@ -8,8 +8,8 @@ export default async function handler(req,res){
   const ur=await fetch(url+"/auth/v1/user",{headers});if(!ur.ok)return res.status(401).json({error:"Session expired. Sign in again."});
   const user=await ur.json(),{order_id,phone}=req.body||{};
   if(!order_id)return res.status(400).json({error:"Missing order reference."});
-  let digits=String(phone||"").replace(/[\\s()+-]/g,"");if(/^0[17]\\d{8}$/.test(digits))digits="254"+digits.slice(1);
-  if(!/^254[17]\\d{8}$/.test(digits))return res.status(400).json({error:"Enter a valid Kenyan M-Pesa number."});
+  let digits=String(phone||"").replace(/[\s()+-]/g,"");if(/^0[17]\d{8}$/.test(digits))digits="254"+digits.slice(1);
+  if(!/^254[17]\d{8}$/.test(digits))return res.status(400).json({error:"Enter a valid Kenyan M-Pesa number."});
   const or=await fetch(url+"/rest/v1/website_orders?id=eq."+encodeURIComponent(order_id)+"&select=id,user_id,domain_quoted_amount,domain_payment_status,domain_payhero_reference,customer_name",{headers});
   if(!or.ok)return res.status(400).json({error:"Could not verify domain order."});
   const rows=await or.json(),o=rows[0];if(!o||o.user_id!==user.id)return res.status(404).json({error:"Order not found."});
