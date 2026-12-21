@@ -150,9 +150,17 @@ footer b{color:#fff;letter-spacing:.07em}
 <script>
 function choosePackage(name){const p=document.getElementById('package');const map={'Basic Website':'Basic Website - KSh 2,000','Business Website':'Business Website - KSh 4,000','Online Shop':'Online Shop - KSh 7,000','Premium Website':'Premium Website - KSh 12,000+'};p.value=map[name]||'Custom quotation';}
 
-const domainExtensionPrices={};byId('domainExtension').addEventListener('change',e=>{const opt=e.target.selectedOptions[0],p=opt?.dataset.price;if(p){byId('domainPriceHint').textContent='Estimated first-year customer price: 'https://xftlygsljcpuzypaxjdq.supabase.co','sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN');
-let user=null;const byId=id=>document.getElementById(id);const say=(id,t)=>byId(id).textContent=t;
+const byId=id=>document.getElementById(id);
+const say=(id,t)=>{const el=byId(id);if(el)el.textContent=t;};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sb=supabase.createClient('https://xftlygsljcpuzypaxjdq.supabase.co','sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN');
+let user=null;
+byId('domainExtension').addEventListener('change',e=>{
+ const opt=e.target.selectedOptions[0],p=opt?.dataset.price;
+ if(p){byId('domainPriceHint').textContent='Estimated first-year customer price: $'+(Number(p)+2).toFixed(2)+' (includes $2 service fee). Renewal may cost more.';}
+ else if(e.target.value==='other'){byId('domainPriceHint').textContent='We will check the current registration price and add the $2 service fee before confirming your quote.';}
+ else{byId('domainPriceHint').textContent='Select an extension to see the estimated first-year price.';}
+});
 byId('registerBtn').onclick=async()=>{const email=byId('authEmail').value.trim(),password=byId('authPassword').value;if(!email||password.length<8){say('authMessage','Enter a valid email and password of at least 8 characters.');return;}say('authMessage','Creating account…');const r=await sb.auth.signUp({email,password});say('authMessage',r.error?r.error.message:(r.data.session?'Account created.':'Account created. Check your email, confirm it, then sign in.'));await refresh();};
 byId('loginBtn').onclick=async()=>{say('authMessage','Signing in…');const r=await sb.auth.signInWithPassword({email:byId('authEmail').value.trim(),password:byId('authPassword').value});say('authMessage',r.error?r.error.message:'Signed in.');await refresh();};
 byId('logoutBtn').onclick=async()=>{await sb.auth.signOut();say('authMessage','Signed out.');await refresh();};
