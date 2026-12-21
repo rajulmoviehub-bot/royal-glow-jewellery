@@ -22,12 +22,13 @@ export default async function handler(req, res) {
     if (/^0[17]\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
     if (!/^254[17]\d{8}$/.test(normalizedPhone)) return res.status(400).json({ error: "Enter a valid Kenyan M-Pesa number, e.g. 0712345678." });
 
-    const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,quoted_amount,payment_status,customer_name,phone,payhero_reference";
+    const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,quoted_amount,payment_status,status,customer_name,phone,payhero_reference";
     const orderRes = await fetch(orderUrl, { headers: { ...jsonHeaders, Authorization: "Bearer " + accessToken } });
     if (!orderRes.ok) return res.status(400).json({ error: "Could not verify your order." });
     const orders = await orderRes.json();
     const order = orders[0];
     if (!order || order.user_id !== user.id) return res.status(404).json({ error: "Order not found." });
+    if (!["approved", "accepted"].includes(String(order.status || "").toLowerCase())) return res.status(403).json({ error: "Your website order must be approved before payment can be made." });
     const amount = Math.round(Number(order.quoted_amount));
     if (!Number.isSafeInteger(amount) || amount < 1) return res.status(400).json({ error: "Your quotation is not ready yet. Please wait for the administrator to add the full amount." });
     if (order.payment_status === "paid") return res.status(409).json({ error: "This order is already marked as paid." });
