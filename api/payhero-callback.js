@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     const details = body.response || {};
     if (body.status !== true) {
       const failedExternal = String(details.User_Reference || "");
-      const failedMatch = failedExternal.match(/^RWD:([0-9a-f-]{36}):\\d+$/i);
+      const failedMatch = failedExternal.match(/^RWD:([0-9a-f-]{36}):\d+$/i);
       if (!failedMatch) return res.status(200).json({ received: true, paid: false });
       const SUPABASE_URL = "https://xftlygsljcpuzypaxjdq.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN";
