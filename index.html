@@ -235,7 +235,8 @@ async function loadMine(){
  }).join(''):'<p class="muted">No orders submitted yet.</p>';
 }
 byId('customerOrders').addEventListener('click',async e=>{
- const clicked=e.target.closest('button');if(!clicked)return;\n const domainId=clicked.dataset.payDomain;
+ const clicked=e.target.closest('button');if(!clicked)return;
+ const domainId=clicked.dataset.payDomain;
  if(domainId){
   const phone=byId('customerOrders').querySelector('[data-domain-phone="'+domainId+'"]')?.value.trim();
   const sessionResult=await sb.auth.getSession(),accessToken=sessionResult.data.session?.access_token;
