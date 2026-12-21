@@ -322,14 +322,14 @@ sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){byId('resetP
 
 
 <script>
-/* XTREME DIGITAL: display prices using the country saved in the signed-in customer account.
-   Base package prices remain KSh; this is a display conversion only. */
+/* XTREME DIGITAL: USD is the default display currency for guests.
+   Signed-in customers see currency for their saved account country. KSh remains the pricing base. */
 (async function(){
  const label=document.createElement('span');label.id='xtremeCurrencyStatus';
- label.textContent='Sign in and save your country to see local currency';
+ label.textContent='Prices in USD · default currency';
  label.style.cssText='font-size:11px;color:#b9d9c8;font-weight:700';
  document.querySelector('.top')?.appendChild(label);
- let currency='KES',locale='en-KE',rate=1,ready=false;
+ let currency='USD',locale='en-US',rate=1,ready=false;
  function convert(text){if(!ready||!text||!/KSh\\s*[\\d,]+(?:\\.\\d{1,2})?/.test(text))return text;
   return text.replace(/KSh\\s*([\\d,]+(?:\\.\\d{1,2})?)/g,(m,n)=>{const amount=Number(n.replace(/,/g,''));try{return new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(amount*rate);}catch(e){return currency+' '+(amount*rate).toFixed(2);}});
  }
@@ -337,17 +337,18 @@ sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){byId('resetP
  try{
   const session=await sb.auth.getSession(),account=session.data.session?.user;
   const country=account?.user_metadata?.country_code;
-  if(!country){label.textContent=account?'Choose your country in Customer account':'Sign in to use your registered-country currency';return;}
-  const response=await fetch('https://restcountries.com/v3.1/alpha/'+encodeURIComponent(country)+'?fields=currencies');
-  if(!response.ok)throw new Error('Country currency unavailable');
-  const info=await response.json(),currencies=Object.keys(info.currencies||{});
-  if(!currencies.length)throw new Error('No currency for selected country');
-  currency=currencies[0];locale=country==='KE'?'en-KE':'en-'+country;
+  if(country){
+   const response=await fetch('https://restcountries.com/v3.1/alpha/'+encodeURIComponent(country)+'?fields=currencies');
+   if(!response.ok)throw new Error('Country currency unavailable');
+   const info=await response.json(),currencies=Object.keys(info.currencies||{});
+   if(!currencies.length)throw new Error('No currency for selected country');
+   currency=currencies[0];locale=country==='KE'?'en-KE':'en-'+country;
+  }
   if(currency!=='KES'){
    const rr=await fetch('https://open.er-api.com/v6/latest/KES');if(!rr.ok)throw new Error('Exchange rates unavailable');
    const data=await rr.json();rate=Number(data.rates?.[currency]);if(data.result!=='success'||!Number.isFinite(rate)||rate<=0)throw new Error('Exchange rate unavailable');
   }
-  ready=true;label.textContent='Prices in '+currency+' · based on your registered country';
+  ready=true;label.textContent='Prices in '+currency+(country?' · based on your registered country':' · default for guests');
   scan(document.body);
   new MutationObserver(records=>records.forEach(r=>{if(r.type==='characterData'&&r.target.nodeValue)r.target.nodeValue=convert(r.target.nodeValue);r.addedNodes?.forEach(n=>{if(n.nodeType===3)n.nodeValue=convert(n.nodeValue);else if(n.nodeType===1)scan(n);});})).observe(document.body,{subtree:true,childList:true,characterData:true});
  }catch(e){label.textContent='Currency conversion unavailable · prices shown in KSh';}
