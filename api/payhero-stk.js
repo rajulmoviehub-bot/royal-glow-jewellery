@@ -7,6 +7,9 @@ export default async function handler(req, res) {
   const SUPABASE_URL = "https://xftlygsljcpuzypaxjdq.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN";
   const jsonHeaders = { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+  if (!process.env.PAYHERO_BASIC_AUTH_TOKEN || !process.env.PAYHERO_CHANNEL_ID || !process.env.PAYHERO_CALLBACK_SECRET) {
+    return res.status(503).json({ error: "M-Pesa payment setup is incomplete. Please contact XTREME DIGITAL while the payment configuration is completed." });
+  }
 
   try {
     const userRes = await fetch(SUPABASE_URL + "/auth/v1/user", {
