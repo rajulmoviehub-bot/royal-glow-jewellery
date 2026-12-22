@@ -208,7 +208,7 @@ function choosePackage(name){const p=document.getElementById('package');const ma
 const byId=id=>document.getElementById(id);
 const say=(id,t)=>{const el=byId(id);if(el)el.textContent=t;};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sb=supabase.createClient('https://xftlygsljcpuzypaxjdq.supabase.co','sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN');
+const sb=supabase.createClient('https://vmubnpnhmfljpgehogai.supabase.co','sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA');
 let user=null;
 byId('showRenewalFeeBtn').addEventListener('click',()=>{const panel=byId('renewalFeeDetails'),button=byId('showRenewalFeeBtn');panel.hidden=!panel.hidden;button.textContent=panel.hidden?'Show renewal fee':'Hide renewal fee';button.setAttribute('aria-expanded',String(!panel.hidden));});
 byId('domainExtension').addEventListener('change',e=>{
