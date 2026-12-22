@@ -9,7 +9,7 @@ export default async function handler(req, res) {
     const stk = req.body?.Body?.stkCallback;
     if (!stk?.CheckoutRequestID) return res.status(400).json({ error: "Invalid Safaricom callback." });
     const checkoutId = String(stk.CheckoutRequestID);
-    const supabaseUrl = "https://xftlygsljcpuzypaxjdq.supabase.co";
+    const supabaseUrl = "https://vmubnpnhmfljpgehogai.supabase.co";
     const headers = { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Content-Type": "application/json" };
     const lookupUrl = supabaseUrl + "/rest/v1/website_orders?or=(payhero_reference.eq." + encodeURIComponent(checkoutId) +
       ",domain_payhero_reference.eq." + encodeURIComponent(checkoutId) +
