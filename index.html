@@ -245,8 +245,8 @@ refreshHostingAmount();
 byId('hostingPayBtn').addEventListener('click',async()=>{
  const button=byId('hostingPayBtn'),phone=byId('hostingPhone').value.trim(),website=byId('hostingWebsite').value.trim();
  if(!user){say('hostingPayMessage','Please create an account or sign in before purchasing hosting.');byId('order').scrollIntoView({behavior:'smooth'});byId('authEmail').focus();return;}
- const digits=phone.replace(/[\\s()+-]/g,'');
- if(!/^((0[17]\\d{8})|(254[17]\\d{8}))$/.test(digits)){say('hostingPayMessage','Enter a valid Kenyan M-Pesa number, e.g. 0712345678.');return;}
+ const digits=phone.replace(/[\s()+-]/g,'');
+ if(!/^((0[17]\d{8})|(254[17]\d{8}))$/.test(digits)){say('hostingPayMessage','Enter a valid Kenyan M-Pesa number, e.g. 0712345678.');return;}
  const plan=byId('hostingPlan').value,period=byId('hostingPeriod').value;
  const session=await sb.auth.getSession(),token=session.data.session?.access_token;
  if(!token){say('hostingPayMessage','Your session expired. Sign in again.');return;}
