@@ -1,0 +1,52 @@
+export default async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  const auth = req.headers.authorization || "";
+  const accessToken = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (!accessToken) return res.status(401).json({ error: "Please sign in before paying for hosting." });
+  const SUPABASE_URL = "https://vmubnpnhmfljpgehogai.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA";
+  const headers = { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+  const consumerKey = process.env.DARAJA_CONSUMER_KEY || "";
+  const consumerSecret = process.env.DARAJA_CONSUMER_SECRET || "";
+  const passkey = process.env.DARAJA_PASSKEY || "";
+  const businessShortCode = process.env.DARAJA_BUSINESS_SHORT_CODE || "";
+  const tillNumber = process.env.DARAJA_TILL_NUMBER || "";
+  const callbackSecret = process.env.DARAJA_CALLBACK_SECRET || "";
+  if (!consumerKey || !consumerSecret || !passkey || !businessShortCode || !tillNumber || !callbackSecret) return res.status(503).json({ error: "Safaricom Daraja production credentials are not fully configured in Vercel." });
+  const plans = { basic:{name:"Basic Hosting",monthly:300,yearly:3000}, business:{name:"Business Hosting",monthly:600,yearly:6000}, advanced:{name:"Advanced Hosting",monthly:1200,yearly:12000} };
+  try {
+    const userRes = await fetch(SUPABASE_URL + "/auth/v1/user", { headers:{...headers,Authorization:"Bearer "+accessToken} });
+    if (!userRes.ok) return res.status(401).json({ error:"Your session has expired. Please sign in again." });
+    const user = await userRes.json();
+    const {order_id,plan,period,phone} = req.body || {};
+    const selected = plans[String(plan || "")];
+    if (!order_id || typeof order_id !== "string" || !selected || !["monthly","yearly"].includes(period)) return res.status(400).json({error:"Choose a valid hosting plan and billing period."});
+    const expectedPackage = "Hosting — " + selected.name + " (" + period + ")";
+    const digits = String(phone || "").replace(/[\\s()+-]/g,"");
+    let normalizedPhone = digits;
+    if (/^0[17]\\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
+    if (!/^254[17]\\d{8}$/.test(normalizedPhone)) return res.status(400).json({error:"Enter a valid Kenyan M-Pesa number, e.g. 0712345678."});
+    const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,package_name,payment_status,status";
+    const orderRes = await fetch(orderUrl,{headers:{...headers,Authorization:"Bearer "+accessToken}});
+    if (!orderRes.ok) return res.status(400).json({error:"Could not verify your hosting order."});
+    const rows = await orderRes.json(), order = rows[0];
+    if (!order || order.user_id !== user.id) return res.status(404).json({error:"Hosting order not found."});
+    if (order.package_name !== expectedPackage) return res.status(400).json({error:"The hosting plan on this order does not match the selected plan."});
+    if (order.payment_status === "paid") return res.status(409).json({error:"This hosting subscription is already paid."});
+    if (order.payment_status === "pending") return res.status(409).json({error:"A hosting payment is already pending. Check your phone before trying again."});
+    const amount = selected[period], now = new Date();
+    const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Nairobi",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now).reduce((a,p)=>(a[p.type]=p.value,a),{});
+    const timestamp = parts.year+parts.month+parts.day+parts.hour+parts.minute+parts.second;
+    const password = Buffer.from(String(businessShortCode)+passkey+timestamp).toString("base64");
+    const tokenRes = await fetch("https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials",{headers:{Authorization:"Basic "+Buffer.from(consumerKey+":"+consumerSecret).toString("base64")}});
+    const tokenData = await tokenRes.json().catch(()=>({}));
+    if (!tokenRes.ok || !tokenData.access_token) return res.status(502).json({error:"Safaricom authentication failed. Check the Daraja Consumer Key and Consumer Secret."});
+    const callbackUrl = "https://rajul-web-design.vercel.app/api/daraja-callback?key="+encodeURIComponent(callbackSecret);
+    const stkRes = await fetch("https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest",{method:"POST",headers:{Authorization:"Bearer "+tokenData.access_token,"Content-Type":"application/json"},body:JSON.stringify({BusinessShortCode:businessShortCode,Password:password,Timestamp:timestamp,TransactionType:"CustomerBuyGoodsOnline",Amount:amount,PartyA:normalizedPhone,PartyB:tillNumber,PhoneNumber:normalizedPhone,CallBackURL:callbackUrl,AccountReference:"HOST-"+order.id.slice(0,8),TransactionDesc:"XTREME DIGITAL hosting subscription"})});
+    const stkData = await stkRes.json().catch(()=>({}));
+    if (!stkRes.ok || stkData.ResponseCode !== "0" || !stkData.CheckoutRequestID) return res.status(502).json({error:stkData.errorMessage||stkData.ResponseDescription||"Safaricom could not start the hosting STK Push. Check the shortcode, Till linkage and production Passkey."});
+    const recordRes = await fetch(SUPABASE_URL+"/rest/v1/rpc/record_payhero_pending",{method:"POST",headers:{...headers,Authorization:"Bearer "+accessToken},body:JSON.stringify({p_order_id:order.id,p_reference:String(stkData.CheckoutRequestID),p_external_reference:String(stkData.CheckoutRequestID),p_amount:amount,p_phone:normalizedPhone})});
+    if (!recordRes.ok) return res.status(502).json({error:"Safaricom accepted the STK request, but the hosting order could not be updated. Do not retry yet; contact support with order ID "+order.id+"."});
+    return res.status(200).json({success:true,status:"PENDING",amount,message:"Safaricom M-Pesa prompt sent. Enter your M-Pesa PIN to complete your hosting payment."});
+  } catch (error) { return res.status(500).json({error:"Hosting payment could not be started. Please try again later."}); }
+}
