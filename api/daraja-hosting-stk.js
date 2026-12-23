@@ -22,11 +22,11 @@ export default async function handler(req, res) {
     const selected = plans[String(plan || "")];
     if (!order_id || typeof order_id !== "string" || !selected || !["monthly","yearly"].includes(period)) return res.status(400).json({error:"Choose a valid hosting plan and billing period."});
     const expectedPackage = "Hosting — " + selected.name + " (" + period + ")";
-    const digits = String(phone || "").replace(/[\\s()+-]/g,"");
+    const digits = String(phone || "").replace(/[\s()+-]/g,"");
     let normalizedPhone = digits;
-    if (/^0[17]\\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
-    if (!/^254[17]\\d{8}$/.test(normalizedPhone)) return res.status(400).json({error:"Enter a valid Kenyan M-Pesa number, e.g. 0712345678."});
-    const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,package_name,payment_status,status";
+    if (/^0[17]\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
+    if (!/^254[17]\d{8}$/.test(normalizedPhone)) return res.status(400).json({error:"Enter a valid Kenyan M-Pesa number, e.g. 0712345678."});
+    const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,package_name,payment_status";
     const orderRes = await fetch(orderUrl,{headers:{...headers,Authorization:"Bearer "+accessToken}});
     if (!orderRes.ok) return res.status(400).json({error:"Could not verify your hosting order."});
     const rows = await orderRes.json(), order = rows[0];
