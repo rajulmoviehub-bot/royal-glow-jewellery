@@ -246,22 +246,17 @@ byId('hostingPayBtn').addEventListener('click',async()=>{
  const button=byId('hostingPayBtn'),phone=byId('hostingPhone').value.trim(),website=byId('hostingWebsite').value.trim();
  if(!user){say('hostingPayMessage','Please create an account or sign in before purchasing hosting.');byId('order').scrollIntoView({behavior:'smooth'});byId('authEmail').focus();return;}
  if(!/^((0[17]\\d{8})|(254[17]\\d{8}))$/.test(phone.replace(/[\\s()+-]/g,''))){say('hostingPayMessage','Enter a valid Kenyan M-Pesa number, e.g. 0712345678.');return;}
- const plan=byId('hostingPlan').value,period=byId('hostingPeriod').value,amount=hostingPrices[plan][period];
- const normalizedPhone=phone.replace(/[\\s()+-]/g,'');
- button.disabled=true;button.textContent='Preparing STK payment…';say('hostingPayMessage','Creating your hosting subscription order…');
+ const plan=byId('hostingPlan').value,period=byId('hostingPeriod').value;
+ const session=await sb.auth.getSession(),token=session.data.session?.access_token;
+ if(!token){say('hostingPayMessage','Your session expired. Sign in again.');return;}
+ button.disabled=true;button.textContent='Sending STK prompt…';say('hostingPayMessage','Connecting securely to Safaricom…');
  try{
-  const row={user_id:user.id,customer_name:user.user_metadata?.full_name||user.email,phone:normalizedPhone,email:user.email,business_name:website||'Hosting subscription',business_location:'',website_type:'Hosting subscription',website_name:website||hostingNames[plan],package_name:'Hosting — '+hostingNames[plan]+' ('+period+')',project_description:'Hosting subscription purchase. Plan: '+hostingNames[plan]+'. Billing: '+period+'. Website/domain: '+(website||'To be provided after payment')+'.',requested_features:'Hosting payment only. Domain registration is separate.',hosting_preference:hostingNames[plan]+' '+period,status:'approved',quoted_amount:amount,payment_status:'unpaid',payment_preference:'M-Pesa STK Push'};
-  const inserted=await sb.from('website_orders').insert(row).select('id').single();
-  if(inserted.error)throw inserted.error;
-  const session=await sb.auth.getSession(),token=session.data.session?.access_token;
-  if(!token)throw new Error('Your session expired. Sign in again.');
-  const response=await fetch('/api/daraja-hosting-stk',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({order_id:inserted.data.id,plan,period,phone:normalizedPhone})});
+  const response=await fetch('/api/daraja-hosting-stk',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({plan,period,phone,website})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not start M-Pesa payment.');
   say('hostingPayMessage',data.message+' Amount: KSh '+Number(data.amount).toLocaleString()+'. Check your phone and enter your M-Pesa PIN.');
   button.textContent='STK PROMPT SENT';await loadMine();
  }catch(error){say('hostingPayMessage','Payment could not be started: '+(error.message||'Please retry.'));button.disabled=false;button.textContent='PAY WITH M-PESA STK';}
-});
-byId('showRenewalFeeBtn').addEventListener('click',()=>{const panel=byId('renewalFeeDetails'),button=byId('showRenewalFeeBtn');panel.hidden=!panel.hidden;button.textContent=panel.hidden?'Show renewal fee':'Hide renewal fee';button.setAttribute('aria-expanded',String(!panel.hidden));});
+});byId('showRenewalFeeBtn').addEventListener('click',()=>{const panel=byId('renewalFeeDetails'),button=byId('showRenewalFeeBtn');panel.hidden=!panel.hidden;button.textContent=panel.hidden?'Show renewal fee':'Hide renewal fee';button.setAttribute('aria-expanded',String(!panel.hidden));});
 byId('domainExtension').addEventListener('change',e=>{
  const opt=e.target.selectedOptions[0],p=opt?.dataset.price;
  if(p){byId('domainPriceHint').textContent='Estimated first-year customer price: $'+(Number(p)+2).toFixed(2)+' (includes $2 service fee). Renewal may cost more.';}
