@@ -12,7 +12,7 @@ module.exports=async function(req,res){
  });
  up.setTimeout(12000,()=>up.destroy(new Error('timeout')));
  up.on('error',()=>{if(!res.headersSent)res.status(502).json({error:'Supabase connection unavailable. Please retry.'});else res.end();});
- if(req.body===undefined||req.body===null)return up.end();
+ if(req.body===undefined||req.body===null)return req.pipe(up);
  if(Buffer.isBuffer(req.body)||typeof req.body==='string')return up.end(req.body);
  up.end(JSON.stringify(req.body));
 };
