@@ -4,8 +4,8 @@ export default async function handler(req, res) {
   const accessToken = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   if (!accessToken) return res.status(401).json({ error: "Please sign in again." });
 
-  const url = "https://xftlygsljcpuzypaxjdq.supabase.co";
-  const key = "sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN";
+  const url = "https://vmubnpnhmfljpgehogai.supabase.co";
+  const key = "sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA";
   const headers = { apikey: key, "Content-Type": "application/json", Authorization: "Bearer " + accessToken };
   const consumerKey = process.env.DARAJA_CONSUMER_KEY || "";
   const consumerSecret = process.env.DARAJA_CONSUMER_SECRET || "";
