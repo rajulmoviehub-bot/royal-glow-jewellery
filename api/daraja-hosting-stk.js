@@ -22,9 +22,9 @@ export default async function handler(req, res) {
     const {plan,period,phone,website} = req.body || {};
     const selected = plans[String(plan || "")];
     if (!selected || !["monthly","yearly"].includes(period)) return res.status(400).json({error:"Choose a valid hosting plan and billing period."});
-    const digits = String(phone || "").replace(/[\\s()+-]/g,"");
+    const digits = String(phone || "").replace(/[\s()+-]/g,"");
     let normalizedPhone = digits;
-    if (/^0[17]\\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
+    if (/^0[17]\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
     if (!/^254[17]\\d{8}$/.test(normalizedPhone)) return res.status(400).json({error:"Enter a valid Kenyan M-Pesa number, e.g. 0712345678."});
     const amount = selected[period];
     const site = String(website || "").trim().slice(0,180);
