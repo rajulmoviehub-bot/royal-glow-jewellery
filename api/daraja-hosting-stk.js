@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const auth = req.headers.authorization || "";
@@ -50,12 +51,23 @@ export default async function handler(req, res) {
     const tokenRes = await fetch("https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials",{headers:{Authorization:"Basic "+Buffer.from(consumerKey+":"+consumerSecret).toString("base64")}});
     const tokenData = await tokenRes.json().catch(()=>({}));
     if (!tokenRes.ok || !tokenData.access_token) return res.status(502).json({error:"Safaricom authentication failed. Check the Daraja Consumer Key and Consumer Secret."});
-    const callbackUrl = "https://rajul-web-design.vercel.app/api/daraja-callback?key="+encodeURIComponent(callbackSecret);
+    const attempt = Buffer.from(JSON.stringify({order:order.id,amount,phone:normalizedPhone,kind:"hosting"})).toString("base64url");
+    const signature = createHmac("sha256",callbackSecret).update(attempt).digest("base64url");
+    const callbackUrl = "https://rajul-web-design.vercel.app/api/daraja-callback?key="+encodeURIComponent(callbackSecret)+"&attempt="+encodeURIComponent(attempt)+"&sig="+encodeURIComponent(signature);
     const stkRes = await fetch("https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest",{method:"POST",headers:{Authorization:"Bearer "+tokenData.access_token,"Content-Type":"application/json"},body:JSON.stringify({BusinessShortCode:businessShortCode,Password:password,Timestamp:timestamp,TransactionType:"CustomerBuyGoodsOnline",Amount:amount,PartyA:normalizedPhone,PartyB:tillNumber,PhoneNumber:normalizedPhone,CallBackURL:callbackUrl,AccountReference:"HOST-"+String(order.id).slice(0,8),TransactionDesc:"XTREME DIGITAL hosting subscription"})});
     const stkData = await stkRes.json().catch(()=>({}));
     if (!stkRes.ok || stkData.ResponseCode !== "0" || !stkData.CheckoutRequestID) return res.status(502).json({error:stkData.errorMessage||stkData.ResponseDescription||"Safaricom could not start the hosting STK Push. Check the shortcode, Till linkage and production Passkey."});
-    const recordRes = await fetch(SUPABASE_URL+"/rest/v1/rpc/record_payhero_pending",{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+accessToken,"Content-Type":"application/json"},body:JSON.stringify({p_order_id:order.id,p_reference:String(stkData.CheckoutRequestID),p_external_reference:String(stkData.CheckoutRequestID),p_amount:amount,p_phone:normalizedPhone})});
-    if (!recordRes.ok) return res.status(502).json({error:"Safaricom accepted the STK request, but the hosting payment status could not be saved. Do not retry yet; contact support with order ID "+order.id+"."});
+    // Bind only if the callback has not already bound this checkout. Never overwrite paid state.
+    const reference=String(stkData.CheckoutRequestID);
+    const bindUrl=SUPABASE_URL+"/rest/v1/website_orders?id=eq."+encodeURIComponent(order.id)+"&payment_status=neq.paid&or=(payhero_reference.is.null,payhero_reference.eq."+encodeURIComponent(reference)+")";
+    const recordRes=await fetch(bindUrl,{method:"PATCH",headers:serviceHeaders,body:JSON.stringify({payhero_reference:reference,payment_status:"pending",payment_phone:normalizedPhone})});
+    const bound=await recordRes.json().catch(()=>[]);
+    if(!recordRes.ok) return res.status(502).json({error:"Safaricom accepted the STK request, but payment tracking needs recovery. Do not pay again."});
+    if(!Array.isArray(bound)||bound.length===0){
+      const check=await fetch(SUPABASE_URL+"/rest/v1/website_orders?id=eq."+encodeURIComponent(order.id)+"&payhero_reference=eq."+encodeURIComponent(reference)+"&select=payment_status",{headers:serviceHeaders});
+      const rows=await check.json().catch(()=>[]);
+      if(!check.ok||rows.length!==1) return res.status(502).json({error:"Payment tracking is being reconciled. Do not pay again."});
+    }
     return res.status(200).json({success:true,status:"PENDING",order_id:order.id,amount,message:"Safaricom M-Pesa prompt sent. Enter your M-Pesa PIN to complete your hosting payment."});
   } catch (error) { return res.status(500).json({error:"Hosting payment could not be started. Please try again later."}); }
 }
