@@ -5,8 +5,8 @@ const pagesIPs=new Set(['185.199.108.153','185.199.109.153','185.199.110.153','1
 async function verifyCustom(host,ips){
  return new Promise((resolve,reject)=>{const req=https.request({hostname:host,port:443,path:'/',method:'GET',servername:host,timeout:8000,lookup:(name,opts,cb)=>cb(null,ips[0],4)},r=>{r.resume();resolve(r.statusCode>=200&&r.statusCode<300)});req.on('timeout',()=>req.destroy(Error('Website verification timed out')));req.on('error',reject);req.end();});
 }
-const base=process.env.SUPABASE_URL||'https://vmubnpnhmfljpgehogai.supabase.co';
-const anon='sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA';
+const base=process.env.SUPABASE_URL||'https://xftlygsljcpuzypaxjdq.supabase.co';
+const anon='sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN';
 const validId=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
