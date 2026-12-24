@@ -21,7 +21,7 @@ export default async function handler(req,res){
  const db=async(table,params,opts={})=>{const r=await fetch(base+'/rest/v1/'+table+'?'+new URLSearchParams(params),{...opts,headers:{...h,...opts.headers}});if(!r.ok){const e=await r.json().catch(()=>({}));throw Error('Database '+r.status+': '+(e.code||'unknown')+' '+(e.message||'unavailable'));}return r.json();};
  if(req.method==='GET'){
  const records=await db('hosting_activations',{select:'order_id,live_url,domain,status,activated_at',...(admin?{}:{user_id:'eq.'+user.id})});
- const orders=admin?await db('website_orders',{select:'id,website_name,package_name,payment_status',website_type:'eq.Hosting subscription',order:'created_at.desc',limit:'100'}):[];
+ const orders=await db('website_orders',{select:'id,user_id,website_name,package_name,payment_status,quoted_amount,created_at',website_type:'eq.Hosting subscription',...(admin?{}:{user_id:'eq.'+user.id}),order:'created_at.desc',limit:admin?'200':'50'});
  return res.status(200).json({records,orders});}
  if(!admin)return res.status(403).json({error:'Admin only'});
  const id=String(req.body?.order_id||''),live=String(req.body?.live_url||'').trim();
