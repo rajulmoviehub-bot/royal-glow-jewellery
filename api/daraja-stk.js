@@ -31,15 +31,35 @@ export default async function handler(req, res) {
     if (/^0[17]\d{8}$/.test(digits)) normalizedPhone = "254" + digits.slice(1);
     if (!/^254[17]\d{8}$/.test(normalizedPhone)) return res.status(400).json({ error: "Enter a valid Kenyan M-PESA number, e.g. 0712345678." });
 
-    const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,quoted_amount,payment_status,status,customer_name";
+    const orderUrl = SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order_id) + "&select=id,user_id,quoted_amount,payment_status,status,customer_name,package_name,requested_features";
     const orderRes = await fetch(orderUrl, { headers: { ...headers, Authorization: "Bearer " + accessToken } });
     if (!orderRes.ok) return res.status(400).json({ error: "Could not verify your order." });
     const rows = await orderRes.json();
     const order = rows[0];
     if (!order || order.user_id !== user.id) return res.status(404).json({ error: "Order not found." });
     if (!["approved", "accepted"].includes(String(order.status || "").toLowerCase())) return res.status(403).json({ error: "Your website order must be approved before payment can be made." });
-    const amount = Math.round(Number(order.quoted_amount));
-    if (!Number.isSafeInteger(amount) || amount < 1) return res.status(400).json({ error: "Your quotation is not ready yet. Please wait for the administrator to add the full amount." });
+    let amount = Math.round(Number(order.quoted_amount));
+    if (!Number.isSafeInteger(amount) || amount < 1) {
+      const details = String(order.requested_features || "");
+      const savedTotal = details.match(/Auto-calculated package \+ fixed add-ons:\s*KSh\s*([\d,]+)/i);
+      if (savedTotal) amount = Number(savedTotal[1].replace(/,/g, ""));
+      if (!Number.isSafeInteger(amount) || amount < 1) {
+        const name = String(order.package_name || "");
+        amount = name.startsWith("Premium Website") ? 12500 :
+          name.startsWith("Online Shop") ? 7000 :
+          name.startsWith("Business Website") ? 4000 :
+          name.startsWith("Basic Website") ? 2000 : 0;
+      }
+      if (!Number.isSafeInteger(amount) || amount < 1) return res.status(400).json({ error: "This order has no valid automatic total. Please contact support before paying." });
+      const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+      if (!serviceKey) return res.status(503).json({ error: "Payment total needs to be synchronized. The secure database key is not configured." });
+      const sync = await fetch(SUPABASE_URL + "/rest/v1/website_orders?id=eq." + encodeURIComponent(order.id), {
+        method: "PATCH",
+        headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ quoted_amount: amount, updated_at: new Date().toISOString() })
+      });
+      if (!sync.ok) return res.status(502).json({ error: "Could not synchronize the approved total. No payment prompt was sent." });
+    }
     if (order.payment_status === "paid") return res.status(409).json({ error: "This order is already marked as paid." });
     if (order.payment_status === "pending") return res.status(409).json({ error: "A payment request is already pending. Check your phone and wait for the result before trying again." });
 
