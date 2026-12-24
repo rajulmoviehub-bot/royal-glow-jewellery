@@ -266,8 +266,8 @@ function choosePackage(name){const p=document.getElementById('package');const ma
 const byId=id=>document.getElementById(id);
 const say=(id,t)=>{const el=byId(id);if(el)el.textContent=t;};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SUPABASE_URL='https://vmubnpnhmfljpgehogai.supabase.co';
-const sb=supabase.createClient(SUPABASE_URL,'sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA',{global:{fetch:async(input,init={})=>{
+const SUPABASE_URL='https://xftlygsljcpuzypaxjdq.supabase.co';
+const sb=supabase.createClient(SUPABASE_URL,'sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN',{global:{fetch:async(input,init={})=>{
  const url=typeof input==='string'?input:input.url;
  try{return await fetch(input,init);}catch(error){
   if(init.signal?.aborted)throw error;
