@@ -41,7 +41,7 @@ export default async function handler(req,res){
  ok=await verifyCustom(u.hostname,addresses);
  if(!ok)return res.status(400).json({error:'Website did not return a successful HTTPS response. Check the published website and retry.'});
  const preference=String(orders[0].hosting_preference||'').toLowerCase();
- const interval=/\\byearly\\b/.test(preference)?'yearly':/\\bmonthly\\b/.test(preference)?'monthly':null;
+ const interval=/\byearly\b/.test(preference)?'yearly':/\bmonthly\b/.test(preference)?'monthly':null;
  if(!interval)return res.status(409).json({error:'The paid hosting order has no valid monthly or yearly billing period. Update its hosting plan before activation.'});
  const existingSubscription=await db('hosting_subscriptions',{order_id:'eq.'+id,select:'id,live_url,billing_interval,status,current_period_end'});
  let subscription=existingSubscription[0]||null;
