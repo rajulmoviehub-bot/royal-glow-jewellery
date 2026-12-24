@@ -1,3 +1,11 @@
+import {resolve4} from 'node:dns/promises';
+import https from 'node:https';
+const pagesIPs=new Set(['185.199.108.153','185.199.109.153','185.199.110.153','185.199.111.153']);
+async function verifyCustom(host){
+ const ips=await resolve4(host);
+ if(!ips.length||!ips.every(ip=>pagesIPs.has(ip)))throw Error('Custom domain DNS is not pointing exclusively to GitHub Pages. Configure DNS and retry.');
+ return new Promise((resolve,reject)=>{const req=https.request({hostname:host,port:443,path:'/',method:'GET',servername:host,timeout:8000,lookup:(name,opts,cb)=>cb(null,ips[0],4)},r=>{r.resume();resolve(r.statusCode>=200&&r.statusCode<300)});req.on('timeout',()=>req.destroy(Error('Website verification timed out')));req.on('error',reject);req.end();});
+}
 const base=process.env.SUPABASE_URL||'https://vmubnpnhmfljpgehogai.supabase.co';
 const anon='sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA';
 const validId=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
@@ -20,13 +28,17 @@ export default async function handler(req,res){
  const id=String(req.body?.order_id||''),live=String(req.body?.live_url||'').trim();
  if(!validId(id))return res.status(400).json({error:'Invalid order ID'});
  let u;try{u=new URL(live)}catch{return res.status(400).json({error:'Enter a valid HTTPS GitHub Pages URL'})}
- if(u.protocol!=='https:'||u.hostname!=='rajulmoviehub-bot.github.io'||u.port||u.username||u.password||!/^\/[A-Za-z0-9_-][A-Za-z0-9._-]*\/?$/.test(u.pathname)||u.search||u.hash)return res.status(400).json({error:'Use your published GitHub Pages project URL, e.g. https://rajulmoviehub-bot.github.io/customer-site/. Custom domains are not yet supported.'});
+ const isPages=u.hostname==='rajulmoviehub-bot.github.io';
+ const isCustom=/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname)&&u.hostname!=='github.io'&&!u.hostname.endsWith('.github.io')&&!u.hostname.endsWith('.localhost');
+ if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!(isPages&&/^\/[A-Za-z0-9_-][A-Za-z0-9._-]*\/?$/.test(u.pathname)||isCustom&&u.pathname==='/'))return res.status(400).json({error:'Use an HTTPS GitHub Pages project URL or a custom domain root URL.'});
  const orders=await db('website_orders',{id:'eq.'+id,website_type:'eq.Hosting subscription',payment_status:'eq.paid',select:'id,user_id'});
  if(!orders.length||!orders[0].user_id)return res.status(409).json({error:'Paid hosting order not found'});
  const existing=await db('hosting_activations',{order_id:'eq.'+id,select:'order_id'});
  if(existing.length)return res.status(409).json({error:'Hosting already activated; refresh to see it'});
- const check=await fetch(u.href,{redirect:'manual',signal:AbortSignal.timeout(8000)});if(!check.ok)return res.status(400).json({error:'Published website returned HTTP '+check.status+'. Publish and verify it first.'});
- const rows=await db('hosting_activations',{select:'order_id,live_url,status,activated_at'},{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({order_id:id,user_id:orders[0].user_id,live_url:u.href,domain:null,status:'active'})});
+ let ok=false;
+ if(isPages){const check=await fetch(u.href,{redirect:'manual',signal:AbortSignal.timeout(8000)});ok=check.ok;}else{ok=await verifyCustom(u.hostname);}
+ if(!ok)return res.status(400).json({error:'Website did not return a successful HTTPS response. Configure GitHub Pages and retry.'});
+ const rows=await db('hosting_activations',{select:'order_id,live_url,status,activated_at'},{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({order_id:id,user_id:orders[0].user_id,live_url:u.href,domain:isCustom?u.hostname:null,status:'active'})});
  return res.status(200).json({record:rows[0]});
  }catch(e){return res.status(503).json({error:e.name==='TimeoutError'?'Website verification timed out':e.message||'Hosting service unavailable'});}
 }
