@@ -1,3 +1,4 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const secret = process.env.DARAJA_CALLBACK_SECRET || "";
@@ -17,7 +18,32 @@ export default async function handler(req, res) {
     const lookup = await fetch(lookupUrl, { headers });
     if (!lookup.ok) return res.status(502).json({ error: "Could not match Safaricom callback to an order." });
     const rows = await lookup.json();
-    const order = rows[0];
+    let order = rows[0];
+    // Hosting callbacks carry a signed order binding so they can recover a reference
+    // even when Safaricom calls back before the STK endpoint saves it.
+    if (req.query.attempt || req.query.sig) {
+      const token=String(req.query.attempt||"");
+      const signature=String(req.query.sig||"");
+      const expected=createHmac("sha256",secret).update(token).digest("base64url");
+      const a=Buffer.from(signature), b=Buffer.from(expected);
+      if(a.length!==b.length||!timingSafeEqual(a,b)) return res.status(401).json({error:"Invalid payment binding."});
+      let attempt;
+      try { attempt=JSON.parse(Buffer.from(token,"base64url").toString()); } catch { return res.status(400).json({error:"Invalid payment binding."}); }
+      if(attempt.kind!=="hosting"||!attempt.order||!Number.isSafeInteger(attempt.amount)||!/^254[17]\\d{8}$/.test(attempt.phone)) return res.status(400).json({error:"Invalid payment binding."});
+      if(order&&order.id!==attempt.order) return res.status(409).json({error:"Checkout reference already belongs to another order."});
+      if(!order){
+        const q=new URLSearchParams({id:"eq."+attempt.order,website_type:"eq.Hosting subscription",quoted_amount:"eq."+attempt.amount,payment_status:"neq.paid",payhero_reference:"is.null"});
+        const bind=await fetch(supabaseUrl+"/rest/v1/website_orders?"+q,{method:"PATCH",headers:{...headers,Prefer:"return=representation"},body:JSON.stringify({payhero_reference:checkoutId,payment_status:"pending",payment_phone:attempt.phone})});
+        if(!bind.ok) return res.status(503).json({error:"Could not recover payment reference."});
+        const bound=await bind.json();
+        if(bound.length===1) order=bound[0];
+        else {
+          const retry=await fetch(lookupUrl,{headers});
+          if(retry.ok) order=(await retry.json())[0];
+        }
+      }
+      if(!order||order.id!==attempt.order||Number(order.quoted_amount)!==attempt.amount||String(order.payment_phone||"")!==attempt.phone) return res.status(409).json({error:"Payment binding does not match the hosting order."});
+    }
     if (!order) return res.status(503).json({ error: "Payment reference not yet available; retry callback." });
     const isDomain = order.domain_payhero_reference === checkoutId;
     const expectedAmount = Number(isDomain ? order.domain_quoted_amount : order.quoted_amount);
