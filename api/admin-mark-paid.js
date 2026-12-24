@@ -9,12 +9,12 @@ export default async function handler(req,res){
  const order_id=String(req.body?.order_id||'').trim(); const receipt=String(req.body?.receipt||'').trim().toUpperCase().replace(/[\\s-]/g,'');
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(order_id||'')||!/^[A-Z0-9]{10}$/i.test(receipt||''))return res.status(400).json({error:'Valid order ID and 10-character receipt required'});
  const headers={apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=representation'};
- const q=await fetch(url+'/rest/v1/website_orders?id=eq.'+order_id+'&select=id,payment_status,payhero_reference',{headers});if(!q.ok)return res.status(502).json({error:'Order lookup failed'});
+ const q=await fetch(url+'/rest/v1/website_orders?id=eq.'+order_id+'&select=id,payment_status',{headers});if(!q.ok){const e=await q.json().catch(()=>({}));return res.status(502).json({error:'Order lookup failed (Supabase '+q.status+'): '+(e.code||'unknown')+' '+(e.message||'Check server configuration')});}
  const rows=await q.json();if(!rows.length)return res.status(404).json({error:'Order not found'});
  if(rows[0].payment_status==='paid')return res.status(409).json({error:'Already paid'});
  // Receipt must be independently checked by the administrator before submission.
- const dup=await fetch(url+'/rest/v1/website_orders?payhero_reference=eq.'+encodeURIComponent(receipt)+'&select=id',{headers});if(!dup.ok)return res.status(502).json({error:'Receipt check failed'});if((await dup.json()).length)return res.status(409).json({error:'Receipt already recorded'});
+ const dup=await fetch(url+'/rest/v1/website_orders?payhero_reference=eq.'+encodeURIComponent(receipt)+'&select=id',{headers});if(!dup.ok){const e=await dup.json().catch(()=>({}));return res.status(502).json({error:'Receipt check failed (Supabase '+dup.status+'): '+(e.code||'unknown')+' '+(e.message||'Database configuration requires repair')});}if((await dup.json()).length)return res.status(409).json({error:'Receipt already recorded'});
  const w=await fetch(url+'/rest/v1/website_orders?id=eq.'+order_id+'&payment_status=neq.paid',{method:'PATCH',headers,body:JSON.stringify({payment_status:'paid',payhero_reference:receipt})});
- if(!w.ok)return res.status(502).json({error:'Update failed'});if(!(await w.json()).length)return res.status(409).json({error:'Order changed; refresh'});
+ if(!w.ok){const e=await w.json().catch(()=>({}));return res.status(502).json({error:'Payment update failed (Supabase '+w.status+'): '+(e.code||'unknown')+' '+(e.message||'Database configuration requires repair')});}if(!(await w.json()).length)return res.status(409).json({error:'Order changed; refresh'});
  return res.status(200).json({message:'Marked paid manually after admin verification'});
 }
