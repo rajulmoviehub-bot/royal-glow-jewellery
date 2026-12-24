@@ -4,8 +4,8 @@ export default async function handler(req, res) {
   const auth = req.headers.authorization || "";
   const accessToken = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   if (!accessToken) return res.status(401).json({ error: "Please sign in before paying for hosting." });
-  const SUPABASE_URL = "https://vmubnpnhmfljpgehogai.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA";
+  const SUPABASE_URL = "https://xftlygsljcpuzypaxjdq.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN";
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
   const consumerKey = process.env.DARAJA_CONSUMER_KEY || "";
   const consumerSecret = process.env.DARAJA_CONSUMER_SECRET || "";
