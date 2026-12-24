@@ -254,7 +254,7 @@ byId('hostingPayBtn').addEventListener('click',async()=>{
  const packageName='Hosting — '+names[plan]+' ('+period+')';
  button.disabled=true;button.textContent='Creating hosting order…';say('hostingPayMessage','Saving your hosting request…');
  try{
-  const row={user_id:user.id,customer_name:user.user_metadata?.full_name||user.email,phone:digits,email:user.email,business_name:website||'Hosting subscription',business_location:'',website_type:'Hosting subscription',website_name:website||names[plan],package_name:packageName,project_description:'Hosting subscription purchase. Plan: '+names[plan]+'. Billing: '+period+'. Website/domain: '+(website||'To be provided after payment')+'.',requested_features:'Hosting payment only. Domain registration is separate.',hosting_preference:names[plan]+' '+period,payment_preference:'M-Pesa STK Push'};
+  const row={user_id:user.id,customer_name:user.user_metadata?.full_name||user.email,phone:digits,email:user.email,business_name:website||'Hosting subscription',business_location:'',website_type:'Hosting subscription',website_name:website||names[plan],package_name:packageName,project_description:'Hosting subscription purchase. Plan: '+names[plan]+'. Billing: '+period+'. Website/domain: '+(website||'To be provided after payment')+'.',requested_features:'Hosting payment only. Domain registration is separate.',hosting_preference:names[plan]+' '+period,payment_preference:'M-Pesa STK Push',quoted_amount:hostingPrices[plan][period]};
   const inserted=await sb.from('website_orders').insert(row).select('id').single();
   if(inserted.error)throw inserted.error;
   button.textContent='Sending STK prompt…';say('hostingPayMessage','Order saved. Requesting your M-Pesa prompt…');
