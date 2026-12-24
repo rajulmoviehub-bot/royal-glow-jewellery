@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     const receipt = String(value("MpesaReceiptNumber") || "");
     const phone = String(value("PhoneNumber") || "");
     if (!Number.isSafeInteger(amount) || amount < 1 || !receipt || amount !== expectedAmount || paymentStatus !== "pending") {
-      return res.status(409).json({ error: "Payment callback does not match a pending quotation." });
+      return res.status(409).json({ error: "Payment callback does not match a pending order." });
     }
     if (phoneExpected && phone && phoneExpected !== phone) {
       return res.status(409).json({ error: "The paying phone number does not match the pending request." });
