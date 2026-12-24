@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     if (!lookup.ok) return res.status(502).json({ error: "Could not match Safaricom callback to an order." });
     const rows = await lookup.json();
     const order = rows[0];
-    if (!order) return res.status(404).json({ error: "No order matches this Safaricom callback." });
+    if (!order) return res.status(503).json({ error: "Payment reference not yet available; retry callback." });
     const isDomain = order.domain_payhero_reference === checkoutId;
     const expectedAmount = Number(isDomain ? order.domain_quoted_amount : order.quoted_amount);
     const paymentStatus = isDomain ? order.domain_payment_status : order.payment_status;
@@ -26,6 +26,8 @@ export default async function handler(req, res) {
     const metadata = stk.CallbackMetadata?.Item || [];
     const value = name => metadata.find(item => item.Name === name)?.Value;
     const resultCode = Number(stk.ResultCode);
+    if (resultCode === 0 && paymentStatus === "paid" && Number(value("Amount")) === expectedAmount && value("MpesaReceiptNumber")) return res.status(200).json({ ResultCode: 0, ResultDesc: "Already confirmed" });
+    if (resultCode !== 0 && paymentStatus === "failed") return res.status(200).json({ ResultCode: 0, ResultDesc: "Already recorded" });
 
     if (resultCode !== 0) {
       if (paymentStatus === "pending") {
