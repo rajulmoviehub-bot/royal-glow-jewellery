@@ -23,10 +23,21 @@ export default async function handler(req, res) {
     const expectedAmount = Number(isDomain ? order.domain_quoted_amount : order.quoted_amount);
     const paymentStatus = isDomain ? order.domain_payment_status : order.payment_status;
     const phoneExpected = String(isDomain ? order.domain_payment_phone || "" : order.payment_phone || "");
+    async function autoApprove(receipt) {
+      if (isDomain) return true;
+      const q = new URLSearchParams({id:"eq."+order.id,payment_status:"eq.paid",payhero_reference:"eq."+checkoutId});
+      const response = await fetch(supabaseUrl+"/rest/v1/website_orders?"+q,{method:"PATCH",headers:{...headers,Prefer:"return=representation"},body:JSON.stringify({status:"approved"})});
+      if (!response.ok) return false;
+      const updated = await response.json();
+      return Array.isArray(updated) && updated.length===1;
+    }
     const metadata = stk.CallbackMetadata?.Item || [];
     const value = name => metadata.find(item => item.Name === name)?.Value;
     const resultCode = Number(stk.ResultCode);
-    if (resultCode === 0 && paymentStatus === "paid" && Number(value("Amount")) === expectedAmount && value("MpesaReceiptNumber")) return res.status(200).json({ ResultCode: 0, ResultDesc: "Already confirmed" });
+    if (resultCode === 0 && paymentStatus === "paid" && Number(value("Amount")) === expectedAmount && value("MpesaReceiptNumber")) {
+      if (!(await autoApprove(String(value("MpesaReceiptNumber"))))) return res.status(503).json({error:"Payment recorded; approval needs retry."});
+      return res.status(200).json({ ResultCode: 0, ResultDesc: "Already confirmed and approved" });
+    }
     if (resultCode !== 0 && paymentStatus === "failed") return res.status(200).json({ ResultCode: 0, ResultDesc: "Already recorded" });
 
     if (resultCode !== 0) {
@@ -56,7 +67,8 @@ export default async function handler(req, res) {
       : { p_secret: secret, p_order_id: order.id, p_reference: checkoutId, p_external_reference: checkoutId, p_amount: amount, p_mpesa_reference: receipt };
     const confirm = await fetch(supabaseUrl + "/rest/v1/rpc/" + functionName, { method: "POST", headers, body: JSON.stringify(body) });
     if (!confirm.ok) return res.status(409).json({ error: "Safaricom payment could not be attached to the order." });
-    return res.status(200).json({ ResultCode: 0, ResultDesc: "Payment confirmed" });
+    if (!(await autoApprove(receipt))) return res.status(503).json({error:"Payment recorded; approval needs retry."});
+    return res.status(200).json({ ResultCode: 0, ResultDesc: isDomain ? "Domain payment confirmed" : "Payment confirmed and approved" });
   } catch (error) {
     return res.status(500).json({ error: "Safaricom callback processing failed." });
   }
