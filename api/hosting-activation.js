@@ -1,6 +1,6 @@
 import {resolve4} from 'node:dns/promises';
 import https from 'node:https';
-const vercelIPs=new Set(['76.76.21.21','76.76.21.22']);
+const vercelIPs=new Set(['76.76.21.21','76.76.21.22','216.198.79.1','64.29.17.1','76.76.21.123']);
 const pagesIPs=new Set(['185.199.108.153','185.199.109.153','185.199.110.153','185.199.111.153']);
 async function verifyCustom(host,ips){
  return new Promise((resolve,reject)=>{const req=https.request({hostname:host,port:443,path:'/',method:'GET',servername:host,timeout:8000,lookup:(name,opts,cb)=>cb(null,ips[0],4)},r=>{r.resume();resolve(r.statusCode>=200&&r.statusCode<300)});req.on('timeout',()=>req.destroy(Error('Website verification timed out')));req.on('error',reject);req.end();});
@@ -26,7 +26,7 @@ export default async function handler(req,res){
  if(!admin)return res.status(403).json({error:'Admin only'});
  const id=String(req.body?.order_id||''),live=String(req.body?.live_url||'').trim();
  if(!validId(id))return res.status(400).json({error:'Invalid order ID'});
- let u;try{u=new URL(live.replace(/[\\u200B-\\u200D\\uFEFF]/g,''))}catch{return res.status(400).json({error:'Enter a full HTTPS URL, for example https://www.zafarabinarycademy.top/'})}
+ let u;try{const clean=live.replace(/[\\u200B-\\u200D\\uFEFF`]/g,'').trim();u=new URL(/^[a-z0-9.-]+\.[a-z]{2,63}\/?$/i.test(clean)?'https://'+clean:clean)}catch{return res.status(400).json({error:'Enter a full HTTPS URL, for example https://www.zafarabinarycademy.top/'})}
  const isPages=u.hostname==='rajulmoviehub-bot.github.io';
  const isCustom=/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname)&&u.hostname!=='github.io'&&!u.hostname.endsWith('.localhost');
  if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!(isPages&&/^\/[A-Za-z0-9_-][A-Za-z0-9._-]*\/?$/.test(u.pathname)||isCustom&&u.pathname==='/'))return res.status(400).json({error:'Use an HTTPS GitHub Pages project URL or a custom domain root URL.'});
@@ -35,7 +35,9 @@ export default async function handler(req,res){
  const existing=await db('hosting_activations',{order_id:'eq.'+id,select:'order_id'});
  if(existing.length)return res.status(409).json({error:'Hosting already activated; refresh to see it'});
  const addresses=await resolve4(u.hostname); if(!addresses.length)return res.status(400).json({error:'Website DNS not found'}); let ok=false;
- if(addresses.every(ip=>pagesIPs.has(ip)||vercelIPs.has(ip))){ok=await verifyCustom(u.hostname,addresses);}else{return res.status(400).json({error:'Website DNS must point to supported GitHub Pages or Vercel hosting.'});}
+ const publicIP=ip=>{const p=ip.split('.').map(Number);return p.length===4&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&p[0]!==0&&p[0]!==10&&p[0]!==127&&p[0]<224&&!(p[0]===100&&p[1]>=64&&p[1]<=127)&&!(p[0]===169&&p[1]===254)&&!(p[0]===172&&p[1]>=16&&p[1]<=31)&&!(p[0]===192&&p[1]===168)&&!(p[0]===198&&(p[1]===18||p[1]===19));};
+ if(!addresses.every(publicIP))return res.status(400).json({error:'Website must resolve to a public address.'});
+ ok=await verifyCustom(u.hostname,addresses);
  if(!ok)return res.status(400).json({error:'Website did not return a successful HTTPS response. Check the published website and retry.'});
  const rows=await db('hosting_activations',{select:'order_id,live_url,status,activated_at'},{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({order_id:id,user_id:orders[0].user_id,live_url:u.href,domain:isCustom?u.hostname:null,status:'active'})});
  return res.status(200).json({record:rows[0]});
