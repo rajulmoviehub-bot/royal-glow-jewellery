@@ -22,7 +22,7 @@ export default async function handler(req,res){
  if(req.method==='GET'){
  const records=await db('hosting_activations',{select:'order_id,live_url,domain,status,activated_at',...(admin?{}:{user_id:'eq.'+user.id})});
  const subscriptions=await db('hosting_subscriptions',{select:'id,order_id,live_url,billing_interval,status,activated_at,current_period_start,current_period_end,auto_renew,last_payment_reference,last_payment_verified_at',...(admin?{}:{user_id:'eq.'+user.id}),order:'current_period_end.asc'});
- const orders=await db('website_orders',{select:'id,user_id,customer_name,email,website_name,package_name,payment_status,quoted_amount,created_at',website_type:'eq.Hosting subscription',...(admin?{}:{user_id:'eq.'+user.id}),order:'created_at.desc',limit:admin?'200':'50'});
+ const orders=await db('website_orders',{select:'id,user_id,customer_name,email,website_name,package_name,hosting_preference,payment_status,quoted_amount,created_at',website_type:'eq.Hosting subscription',...(admin?{}:{user_id:'eq.'+user.id}),order:'created_at.desc',limit:admin?'200':'50'});
  return res.status(200).json({records,subscriptions,orders});}
  if(!admin)return res.status(403).json({error:'Admin only'});
  const id=String(req.body?.order_id||''),live=String(req.body?.live_url||'').trim();
