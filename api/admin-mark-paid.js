@@ -1,6 +1,6 @@
 export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
- const key=process.env.SUPABASE_SERVICE_ROLE_KEY,url=process.env.SUPABASE_URL||'https://vmubnpnhmfljpgehogai.supabase.co';
+ const key=process.env.SUPABASE_SERVICE_ROLE_KEY,url=process.env.SUPABASE_URL||'https://xftlygsljcpuzypaxjdq.supabase.co';
  if(!key||!url)return res.status(503).json({error:'Server configuration unavailable'});
  const token=(req.headers.authorization||'').replace(/^Bearer /,'');
  const u=await fetch(url+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token}});
