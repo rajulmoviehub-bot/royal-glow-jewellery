@@ -29,10 +29,10 @@ export default async function handler(req, res) {
       if(a.length!==b.length||!timingSafeEqual(a,b)) return res.status(401).json({error:"Invalid payment binding."});
       let attempt;
       try { attempt=JSON.parse(Buffer.from(token,"base64url").toString()); } catch { return res.status(400).json({error:"Invalid payment binding."}); }
-      if(attempt.kind!=="hosting"||!attempt.order||!Number.isSafeInteger(attempt.amount)||!/^254[17]\\d{8}$/.test(attempt.phone)) return res.status(400).json({error:"Invalid payment binding."});
+      if(attempt.kind!=="hosting"||!attempt.order||!Number.isSafeInteger(attempt.amount)||!/^254[17]\d{8}$/.test(attempt.phone)) return res.status(400).json({error:"Invalid payment binding."});
       if(order&&order.id!==attempt.order) return res.status(409).json({error:"Checkout reference already belongs to another order."});
       if(!order){
-        const q=new URLSearchParams({id:"eq."+attempt.order,website_type:"eq.Hosting subscription",quoted_amount:"eq."+attempt.amount,payment_status:"neq.paid",payhero_reference:"is.null"});
+        const q=new URLSearchParams({id:"eq."+attempt.order,website_type:"eq.Hosting subscription",quoted_amount:"eq."+attempt.amount,or:"(payment_status.is.null,payment_status.eq.unpaid)",payhero_reference:"is.null"});
         const bind=await fetch(supabaseUrl+"/rest/v1/website_orders?"+q,{method:"PATCH",headers:{...headers,Prefer:"return=representation"},body:JSON.stringify({payhero_reference:checkoutId,payment_status:"pending",payment_phone:attempt.phone})});
         if(!bind.ok) return res.status(503).json({error:"Could not recover payment reference."});
         const bound=await bind.json();
@@ -67,6 +67,7 @@ export default async function handler(req, res) {
     if (resultCode !== 0 && paymentStatus === "failed") return res.status(200).json({ ResultCode: 0, ResultDesc: "Already recorded" });
 
     if (resultCode !== 0) {
+      if (paymentStatus === "paid") return res.status(200).json({ ResultCode: 0, ResultDesc: "Payment already confirmed" });
       if (paymentStatus === "pending") {
         const failed = await fetch(supabaseUrl + "/rest/v1/rpc/" + (isDomain ? "fail_payhero_domain_payment" : "fail_payhero_payment"), {
           method: "POST", headers,
@@ -83,7 +84,7 @@ export default async function handler(req, res) {
     if (!Number.isSafeInteger(amount) || amount < 1 || !receipt || amount !== expectedAmount || paymentStatus !== "pending") {
       return res.status(409).json({ error: "Payment callback does not match a pending order." });
     }
-    if (phoneExpected && phone && phoneExpected !== phone) {
+    if (!phoneExpected || !phone || phoneExpected !== phone) {
       return res.status(409).json({ error: "The paying phone number does not match the pending request." });
     }
 
