@@ -2,7 +2,7 @@ export default async function handler(req,res){
  if(req.method!=="GET")return res.status(405).json({error:"Method not allowed"});
  const token=(req.headers.authorization||"").replace(/^Bearer /,"");
  if(!token)return res.status(401).json({error:"Sign in to view hosting payments."});
- const url="https://vmubnpnhmfljpgehogai.supabase.co",anon="sb_publishable_e2nUv2WnEyEvroA68ByXmw_55SajdIA",key=process.env.SUPABASE_SERVICE_ROLE_KEY;
+ const url="https://xftlygsljcpuzypaxjdq.supabase.co",anon="sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN",key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  if(!key)return res.status(503).json({error:"Hosting status is not configured."});
  try{
   const auth=await fetch(url+"/auth/v1/user",{headers:{apikey:anon,Authorization:"Bearer "+token}});
