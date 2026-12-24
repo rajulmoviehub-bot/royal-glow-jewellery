@@ -27,16 +27,16 @@ export default async function handler(req,res){
  if(!admin)return res.status(403).json({error:'Admin only'});
  const id=String(req.body?.order_id||''),live=String(req.body?.live_url||'').trim();
  if(!validId(id))return res.status(400).json({error:'Invalid order ID'});
- let u;try{u=new URL(live)}catch{return res.status(400).json({error:'Enter a valid HTTPS GitHub Pages URL'})}
+ let u;try{u=new URL(live)}catch{return res.status(400).json({error:'Enter a valid HTTPS website URL'})}
  const isPages=u.hostname==='rajulmoviehub-bot.github.io';
- const isCustom=/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname)&&u.hostname!=='github.io'&&!u.hostname.endsWith('.github.io')&&!u.hostname.endsWith('.localhost');
+ const isCustom=/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname)&&u.hostname!=='github.io'&&!u.hostname.endsWith('.localhost');
  if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!(isPages&&/^\/[A-Za-z0-9_-][A-Za-z0-9._-]*\/?$/.test(u.pathname)||isCustom&&u.pathname==='/'))return res.status(400).json({error:'Use an HTTPS GitHub Pages project URL or a custom domain root URL.'});
  const orders=await db('website_orders',{id:'eq.'+id,website_type:'eq.Hosting subscription',payment_status:'eq.paid',select:'id,user_id'});
  if(!orders.length||!orders[0].user_id)return res.status(409).json({error:'Paid hosting order not found'});
  const existing=await db('hosting_activations',{order_id:'eq.'+id,select:'order_id'});
  if(existing.length)return res.status(409).json({error:'Hosting already activated; refresh to see it'});
- let ok=false;
- if(isPages){const check=await fetch(u.href,{redirect:'manual',signal:AbortSignal.timeout(8000)});ok=check.ok;}else{ok=await verifyCustom(u.hostname);}
+ const addresses=await resolve4(u.hostname); if(!addresses.length)return res.status(400).json({error:'Website DNS not found'}); let ok=false;
+ if(addresses.every(ip=>pagesIPs.has(ip))){ok=await verifyCustom(u.hostname);}else{return res.status(400).json({error:'Website URL must point to GitHub Pages hosting. Configure DNS first.'});}
  if(!ok)return res.status(400).json({error:'Website did not return a successful HTTPS response. Configure GitHub Pages and retry.'});
  const rows=await db('hosting_activations',{select:'order_id,live_url,status,activated_at'},{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({order_id:id,user_id:orders[0].user_id,live_url:u.href,domain:isCustom?u.hostname:null,status:'active'})});
  return res.status(200).json({record:rows[0]});
