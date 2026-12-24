@@ -4,7 +4,7 @@ module.exports=async function(req,res){
  if(typeof raw!=='string'||!/^\/(auth|rest|storage)\/v1(?:\/|\?|$)/.test(raw)||raw.includes('://')||raw.includes('#'))return res.status(400).json({error:'Invalid upstream path'});
  const headers={};
  for(const k of ['apikey','authorization','content-type','prefer','accept','accept-profile','content-profile','range','x-client-info','x-upsert'])if(req.headers[k])headers[k]=req.headers[k];
- const target=new URL(raw,'https://vmubnpnhmfljpgehogai.supabase.co');
+ const target=new URL(raw,'https://xftlygsljcpuzypaxjdq.supabase.co');
  const up=https.request(target,{method:req.method,headers},r=>{
  res.statusCode=r.statusCode||502;
  for(const k of ['content-type','content-range','content-length','preference-applied','location'])if(r.headers[k])res.setHeader(k,r.headers[k]);
