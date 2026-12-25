@@ -546,6 +546,7 @@ sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){byId('resetP
 <script>
 /* XTREME DIGITAL: convert visible KSh prices only; backend/order values remain KSh. */
 (async function(){
+ const supaClient=window.supabase?.createClient('https://xftlygsljcpuzypaxjdq.supabase.co','sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN');
  const top=document.querySelector('.top');
  let badge=document.getElementById('xtremeCurrencyStatus');
  if(!badge){badge=document.createElement('span');badge.id='xtremeCurrencyStatus';badge.style.cssText='font-size:11px;color:#b9d9c8;font-weight:700';top?.appendChild(badge);}
@@ -563,7 +564,7 @@ sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){byId('resetP
 
  let currency='USD',locale='en-US',rate=1,account=null,country='';
  try{
-  const sessionResult=await sb.auth.getSession();
+  const sessionResult=await supaClient.auth.getSession();
   account=sessionResult?.data?.session?.user||null;
   country=String(account?.user_metadata?.country_code||account?.user_metadata?.country||'').toUpperCase();
   if(account&&country){currency=map[country]||'USD';locale=country==='KE'?'en-KE':'en';}
