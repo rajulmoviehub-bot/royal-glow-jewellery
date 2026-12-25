@@ -422,7 +422,7 @@ byId('customerOrders').addEventListener('click',async e=>{
  if(!r.error){box.value='';await loadMine();}
 });
 byId('refreshAdminOrders').addEventListener('click',()=>loadAdmin());
-async function markPaid(id){const receipt=prompt('Enter verified M-Pesa receipt code');if(!receipt)return;if(!confirm('Confirm you independently verified this receipt and amount?'))return;try{const {data}=await sb.auth.getSession();const r=await fetch('/api/admin-mark-paid',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({order_id:id,receipt:receipt.toUpperCase()})});const j=await r.json();if(r.ok){alert(j.message);await loadAdmin();await loadMine();return;}if(!confirm((j.error||'Server failed')+'\\nUse existing admin payment status editor instead? Receipt duplicate check will not run in this fallback.'))return;const o=await sb.from('website_orders').select('id,payment_status').eq('id',id).single();if(o.error)throw o.error;if(o.data.payment_status==='paid'){alert('Already paid');return;}alert('Open the order payment status selector, choose paid, then Save payment / URLs. This fallback does not record the receipt.');}catch(e){alert(e.message||'Unable to update payment');}}
+async function markPaid(id){const receipt=prompt('Enter verified M-Pesa receipt code');if(!receipt)return;if(!confirm('Confirm you independently verified this receipt and amount?'))return;try{const {data}=await sb.auth.getSession();if(!data.session?.access_token)throw Error('Sign in required');const r=await fetch('/api/admin-mark-paid',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({order_id:id,receipt:receipt.trim().toUpperCase()})});const j=await r.json();if(!r.ok)throw Error(j.error||'Payment verification failed. No payment was confirmed.');alert(j.message||'Payment verified');await loadAdmin();await loadMine();}catch(e){alert(e.message||'Unable to verify payment. No payment was confirmed.');}}
 async function loadAdmin(){
  const r=await sb.from('website_orders').select('*').order('created_at',{ascending:false});
  if(r.error){say('adminOrders',r.error.message);return;}
@@ -456,7 +456,7 @@ byId('adminOrders').addEventListener('click',async e=>{
   await loadAdmin();await loadMine();return;
  }
  if(!e.target.dataset.save||!id)return;
- const patch={payment_status:q('data-pay').value,domain_quoted_amount:q('data-domain-quote').value.trim()?Number(q('data-domain-quote').value):null,domain_payment_status:q('data-domain-status').value,preview_url:q('data-preview').value.trim()||null,final_url:q('data-final').value.trim()||null,updated_at:new Date().toISOString()};
+ const patch={domain_quoted_amount:q('data-domain-quote').value.trim()?Number(q('data-domain-quote').value):null,preview_url:q('data-preview').value.trim()||null,final_url:q('data-final').value.trim()||null,updated_at:new Date().toISOString()};
  const u=await sb.from('website_orders').update(patch).eq('id',id);
  alert(u.error?u.error.message:'Order details updated.');
  if(!u.error){await loadAdmin();await loadMine();}
