@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  if (process.env.PAYMENT_TEST_MODE === "true") return res.status(503).json({ error: "TEST MODE: Real M-Pesa charges are disabled. No payment was sent." });
   const auth = req.headers.authorization || "";
   const accessToken = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   if (!accessToken) return res.status(401).json({ error: "Please sign in before paying for hosting." });
