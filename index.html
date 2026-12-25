@@ -213,6 +213,26 @@ main>section:not([hidden]){display:block}
 #orderLayout:not([hidden])>*{visibility:visible!important;opacity:1!important}
 [hidden]{display:none!important}
 @media(max-width:850px){#orderLayout:not([hidden]){grid-template-columns:minmax(0,1fr)!important}}
+
+/* Mobile signed-in brief: keep the full page visible and avoid oversized form gaps. */
+@media(max-width:650px){
+#orderLayout:not([hidden]){display:block!important;overflow:visible!important}
+#orderForm{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:16px!important;overflow:visible!important}
+#orderForm .form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 10px!important;align-items:start!important}
+#orderForm .field{min-width:0!important;width:auto!important;margin:0!important;gap:5px!important}
+#orderForm .field.full,#orderForm .field:has(textarea),#orderForm .field:has(input[type=file]){grid-column:1/-1!important}
+#orderForm label{font-size:13px!important;line-height:1.35!important;overflow-wrap:anywhere}
+#orderForm input:not([type=checkbox]),#orderForm select{width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:9px 7px!important;font-size:14px!important}
+#orderForm textarea{width:100%!important;min-height:80px!important;margin:0!important}
+#orderForm h3{font-size:19px!important;line-height:1.3!important;margin:22px 0 12px!important}
+#orderForm h3:first-child{margin-top:0!important}
+#orderForm p{margin:8px 0!important}
+#orderForm .field:has(input[type=checkbox]) label{display:flex!important;align-items:flex-start!important;gap:6px!important}
+#orderForm input[type=checkbox]{flex:0 0 18px!important;width:18px!important;height:18px!important;margin:0!important}
+#orderLayout .side-panel{width:100%!important;margin-top:16px!important}
+}
+@media(max-width:340px){#orderForm .form-grid{grid-template-columns:minmax(0,1fr)!important}}
+
 </style>
 </head>
 <body>
