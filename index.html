@@ -187,6 +187,14 @@ img{max-width:100%}
 #order .form-panel label,#order .form-panel .muted,#order .form-panel .hint{color:#d8c8a6}
 #order .form-panel input,#order .form-panel select,#order .form-panel textarea{background:#211b12;color:#fff4da}
 @media(max-width:850px){#order .order-layout{grid-template-columns:minmax(0,1fr)}#order .form-panel{min-width:0}}
+/* Final contrast: cards use dark backgrounds, so all ordinary text stays light. */
+main .card,main .form-panel,main .faq details,main .step{color:#fff0ce}
+main .card ul,main .card .muted,main .faq .muted,main .step{color:#e3d1a6}
+main .step b{color:#ffd36c}
+#order{background:#17140f!important;color:#fff0ce}
+#order .heading h2,#order .heading .muted{color:#fff0ce}
+#hosting-checkout .form-panel label,#hosting-checkout .form-panel .muted,#hosting-checkout .form-panel .hint{color:#e3d1a6}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -619,7 +627,7 @@ sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){byId('resetP
 const by=id=>document.getElementById(id);let records=[],subscriptions=[],orders=[],generation=0;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'#'}catch{return '#'}};
-async function api(method,body){const {data}=await sb.auth.getSession();if(!data.session?.access_token)throw Error('Sign in required');const r=await fetch('/api/hosting-activation',{method,headers:{Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d;}
+async function api(method,body){const {data}=await hostingClient.auth.getSession();if(!data.session?.access_token)throw Error('Sign in required');const r=await fetch('/api/hosting-activation',{method,headers:{Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d;}
 const expiry=x=>{const sub=subscriptions.find(s=>s.order_id===x.order_id);if(sub?.current_period_end){const exact=new Date(sub.current_period_end);if(Number.isFinite(exact.getTime()))return exact;}const start=new Date(x.activated_at);if(!Number.isFinite(start.getTime()))return new Date(NaN);const o=orders.find(o=>o.id===x.order_id)||{};const yearly=/\\byearly\\b|\\bannual\\b/i.test(String(o.hosting_preference||''));const months=yearly?12:1;const day=start.getDate();const d=new Date(start);d.setDate(1);d.setMonth(d.getMonth()+months);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d;};
 const date=d=>Number.isFinite(d.getTime())?d.toLocaleDateString('en-GB',{dateStyle:'medium'}):'Not available';
 const remaining=d=>Math.ceil((d.getTime()-Date.now())/86400000);
@@ -627,7 +635,7 @@ function render(){const c=by('customerHostingActive');if(c)c.innerHTML=records.l
 
 async function load(){const n=++generation;try{const d=await api('GET');if(n!==generation)return;records=d.records||[];subscriptions=d.subscriptions||[];orders=d.orders||[];if(by('hostingActivationError'))by('hostingActivationError').textContent='';render()}catch(e){if(n!==generation)return;records=[];subscriptions=[];orders=[];render();if(by('hostingActivationError'))by('hostingActivationError').textContent=e.message;}}
 by('adminHosting')?.addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;const card=b.closest('article'),msg=card.querySelector('[role=alert]');b.disabled=true;try{await api('POST',{order_id:b.dataset.id,live_url:card.querySelector('[data-url]').value});await load()}catch(err){msg.textContent=err.message;b.disabled=false}});
-by('hostingRefresh')?.addEventListener('click',load);by('refreshAdminOrders')?.addEventListener('click',load);sb.auth.onAuthStateChange(()=>setTimeout(load,0));load();
+by('hostingRefresh')?.addEventListener('click',load);by('refreshAdminOrders')?.addEventListener('click',load);if(window.supabase){const hostingClient=window.supabase.createClient('https://xftlygsljcpuzypaxjdq.supabase.co','sb_publishable_xuci1XO-c3iAV3IomsCIPA_k-fKOErN');hostingClient.auth.onAuthStateChange(()=>setTimeout(load,0));load();}else if(by('hostingActivationError')){by('hostingActivationError').textContent='Hosting account service unavailable.';}
 })();
 </script>
 </body></html>
