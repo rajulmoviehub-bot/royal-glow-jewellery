@@ -195,6 +195,10 @@ main .step b{color:#ffd36c}
 #order .heading h2,#order .heading .muted{color:#fff0ce}
 #hosting-checkout .form-panel label,#hosting-checkout .form-panel .muted,#hosting-checkout .form-panel .hint{color:#e3d1a6}
 [hidden]{display:none!important}
+/* Mobile: keep every section in normal document flow. */
+main,main>section,main .cards{min-width:0;width:100%;height:auto;min-height:0;visibility:visible;opacity:1}
+main>section:not([hidden]){display:block}
+@media(max-width:650px){header{position:relative}main .cards,main .steps,main .order-layout,main .form-grid{grid-template-columns:minmax(0,1fr)}main .full{grid-column:auto}main .card,main .form-panel,main .side-panel{min-width:0;max-width:100%}main input,main select,main textarea{max-width:100%}}
 </style>
 </head>
 <body>
@@ -293,7 +297,7 @@ main .step b{color:#ffd36c}
 <option value=".icu" data-price="2.79">.icu — $4.79 first year</option>
 <option value=".design" data-price="12.98">.design — $14.98 first year</option>
 <option value=".art" data-price="3.98">.art — $5.98 first year</option>
-<option value="other">Other extension — request a price</option>
+<option value="other">Other extension — request a price</option></select>
 <span class="hint" id="domainPriceHint">Select an extension to see the estimated first-year price.</span></div>
 <div class="field full"><a href="https://www.namecheap.com/domains/full-tld-list/" target="_blank" rel="noopener" style="color:#087d4c;font-weight:700">See the full domain extension catalogue (1,000+ options) ↗</a><span class="hint">For any extension not shown, enter your preferred ending in the notes and we will confirm its current registration price plus US$2. Prices shown are estimates and can change.</span></div>
 </div>
