@@ -199,6 +199,20 @@ main .step b{color:#ffd36c}
 main,main>section,main .cards{min-width:0;width:100%;height:auto;min-height:0;visibility:visible;opacity:1}
 main>section:not([hidden]){display:block}
 @media(max-width:650px){header{position:relative}main .cards,main .steps,main .order-layout,main .form-grid{grid-template-columns:minmax(0,1fr)}main .full{grid-column:auto}main .card,main .form-panel,main .side-panel{min-width:0;max-width:100%}main input,main select,main textarea{max-width:100%}}
+
+/* Signed-in order visibility: use one explicit high-contrast palette. */
+#order{background:#fffaf0!important;color:#17130d!important}
+#order .heading h2,#order .heading .muted,#order .eyebrow{color:#20180c!important}
+#order .form-panel,#order .side-panel{background:#17140f!important;color:#fff4da!important}
+#order .form-panel h3,#order .form-panel h4,#order .form-panel label,#order .form-panel .muted,#order .form-panel .hint,#order .side-panel h3,#order .side-panel p,#order .side-panel li{color:#fff4da!important}
+#order .form-panel input,#order .form-panel select,#order .form-panel textarea{background:#fffaf0!important;color:#17130d!important;border:1px solid #6c5429!important;opacity:1!important}
+#order .form-panel input::placeholder,#order .form-panel textarea::placeholder{color:#55472f!important;opacity:1!important}
+#order .notice{background:#fff0c8!important;color:#20180c!important}
+#order .btn.dark{background:#55411c!important;color:#fff!important}
+#orderLayout:not([hidden]){display:grid!important;visibility:visible!important;opacity:1!important}
+#orderLayout:not([hidden])>*{visibility:visible!important;opacity:1!important}
+[hidden]{display:none!important}
+@media(max-width:850px){#orderLayout:not([hidden]){grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
