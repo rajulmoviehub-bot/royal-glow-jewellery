@@ -178,6 +178,15 @@ img{max-width:100%}
 #order input,#order select,#order textarea{color:#f5ead2;background:#17140f}
 #order{scroll-margin-top:150px}
 @media(max-width:650px){html{scroll-behavior:auto}#order{scroll-margin-top:130px}}
+
+/* Keep all white panels readable on mobile and desktop. */
+.card,.form-panel,.faq details,.step{color:#20180c}
+.card ul,.card .muted,.faq .muted{color:#594a2d}
+.step{color:#594a2d}.step b{color:#72500b}
+#order .form-panel,#order .side-panel{background:#17140f;color:#f5ead2}
+#order .form-panel label,#order .form-panel .muted,#order .form-panel .hint{color:#d8c8a6}
+#order .form-panel input,#order .form-panel select,#order .form-panel textarea{background:#211b12;color:#fff4da}
+@media(max-width:850px){#order .order-layout{grid-template-columns:minmax(0,1fr)}#order .form-panel{min-width:0}}
 </style>
 </head>
 <body>
@@ -293,6 +302,7 @@ img{max-width:100%}
 <script>
 function choosePackage(name){const p=document.getElementById('package');const map={'Basic Website':'Basic Website - KSh 2,000','Business Website':'Business Website - KSh 4,000','Online Shop':'Online Shop - KSh 7,000','Premium Website':'Premium Website - KSh 12,500'};if(p){p.value=map[name]||'Custom project';if(typeof refreshOrderEstimate==='function')refreshOrderEstimate();}const target=document.getElementById('order');if(target){target.scrollIntoView({behavior:'instant',block:'start'});}}
 
+if(typeof supabase==='undefined'){const el=document.getElementById('authMessage');if(el)el.textContent='Customer account service could not load. Refresh and check your internet connection.';}else{
 const byId=id=>document.getElementById(id);
 const say=(id,t)=>{const el=byId(id);if(el)el.textContent=t;};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -523,6 +533,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){byId('resetPanel').hidden=false;say('authMessage','Reset link verified. Enter your new password below.');}setTimeout(refresh,0);});if(location.hash.includes('type=recovery')){byId('resetPanel').hidden=false;say('authMessage','Enter your new password below.');}refresh();
+}
 </script>
 <button id="rwChatLauncher" type="button" aria-controls="rwChatPanel" aria-expanded="false">💬 Support</button>
 <section id="rwChatPanel" hidden aria-label="XTREME DIGITAL Support chatbot">
